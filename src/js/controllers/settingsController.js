@@ -21,6 +21,7 @@ import SettingView from "../views/SettingView";
 const initialValues = () => {
   initialCategoryModel();
   initialTimeFormat();
+  refreshHourFormat();
 };
 
 // USER PROFILE
@@ -88,15 +89,16 @@ const timeFormatController = () => {
 
   SettingView.setTimeFormat((is24HourFormat) => {
     setTimeFormatInput(is24HourFormat);
-    refreshHourMinFormat(is24HourFormat);
+    refreshHourFormat();
   });
 
   addActivityView.timeInput(getTimeFormatToggle());
 };
 
-const refreshHourMinFormat = (is24Format) => {
-  addActivityView.renderHourMinInput(is24Format);
-  addActivityView.timeInput(is24Format);
+const refreshHourFormat = () => {
+  // console.log(getTimeFormatToggle())
+  addActivityView.renderHourMinInput(getTimeFormatToggle());
+  addActivityView.timeInput(getTimeFormatToggle());
 };
 
 export const init = () => {

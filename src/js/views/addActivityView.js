@@ -29,15 +29,14 @@ class AddActivityViews extends FormView {
     const startPeriod = document.querySelector("#start-period");
     const endPeriod = document.querySelector("#end-period");
 
-    
     if (!is24Format) {
       [startPeriod, endPeriod].forEach((period) =>
-        period.classList.toggle("hidden"),
+        period.classList.remove("hidden"),
       );
       return Array.from({ length: 12 }, (_, i) => i);
     } else {
       [startPeriod, endPeriod].forEach((period) =>
-        period.classList.toggle("hidden"),
+        period.classList.add("hidden"),
       );
       return Array.from({ length: 24 }, (_, i) => i);
     }
@@ -46,26 +45,33 @@ class AddActivityViews extends FormView {
   timeInput(is24Format) {
     const hourInputs = document.querySelectorAll(".input-hour");
     const minuteInputs = document.querySelectorAll(".input-minute");
-    const hours = Array.from({ length: is24Format ? 24 : 12 }, (_, i) => i);
+
+    const hoursLength = !is24Format ? 12 : 24;
+
+    const hours = Array.from({ length: hoursLength }, (_, i) => i);
     const minutes = Array.from({ length: 60 }, (_, i) => i);
 
-    console.log(is24Format);
-    console.log(hours.length);
+    const optionHour = document.querySelectorAll(".option-hour");
+    const optionMinute = document.querySelectorAll(".option-minute");
+
+    if (optionHour) optionHour.forEach((option) => option.remove());
 
     hours.forEach((number) => {
       hourInputs.forEach((inputEl) => {
         inputEl.insertAdjacentHTML(
           "afterbegin",
-          `<option value="">${number}</option>`,
+          `<option value="${number}" class="option-hour">${number}</option>`,
         );
       });
     });
+
+    if (optionMinute) optionMinute.forEach((option) => option.remove());
 
     minutes.forEach((number) => {
       minuteInputs.forEach((inputEl) => {
         inputEl.insertAdjacentHTML(
           "afterbegin",
-          `<option value="">${number}</option>`,
+          `<option value="${number}" class="option-minute">${number}</option>`,
         );
       });
     });
