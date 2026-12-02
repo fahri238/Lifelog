@@ -3,11 +3,11 @@ import * as activityManager from "../model/activityManager";
 import activitiesView from "../views/activitiesView";
 import { saveDataForm } from "../model/state";
 
-export const livePreviewController = () => {
+const livePreviewController = () => {
   addActivityView.renderLivePreview(activityManager.countTimeDifference);
 };
 
-export const addActivityController = () => {
+const addActivityController = () => {
   addActivityView.formData((data) => {
     activityManager.countTimeDifference;
     saveDataForm(data);
@@ -23,4 +23,14 @@ export const addActivityController = () => {
   });
 
   addActivityView.resetForm();
+};
+
+const timeInputController = () => {
+  addActivityView.timeInput();
+};
+
+export const init = () => {
+  timeInputController();
+  livePreviewController();
+  addActivityController();
 };

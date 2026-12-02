@@ -4,7 +4,6 @@ import activitiesView from "../views/activitiesView";
 import { alphabetSorting, defaultSorting } from "../model/activityManager";
 import { getIcon } from "../helpers/weatherIconMapper";
 import { getNewestActivity } from "../model/dashboardModel";
-
 import {
   getLastWeek,
   productivityTodayModel,
@@ -17,11 +16,11 @@ import {
 } from "../model/dashboardModel";
 const activityData = state.activities;
 
-export const listOfActivityController = () => {
+const listOfActivityController = () => {
   dashboardView.renderActivityList(defaultSorting(activityData));
 };
 
-export const sortingActivityList = () => {
+const sortingActivityList = () => {
   dashboardView.sortingListOfActivities(
     () => {
       const sortedAlphabet = alphabetSorting(activityData);
@@ -34,7 +33,7 @@ export const sortingActivityList = () => {
   );
 };
 
-export const goToActivityController = () => {
+const goToActivityController = () => {
   dashboardView.goToClickedActivity((activityId) => {
     const selectedActivity = activityData.find((activity) => {
       return activity.id === Number(activityId);
@@ -44,7 +43,7 @@ export const goToActivityController = () => {
 };
 
 // handle newest activity
-export const newestController = () => {
+const newestController = () => {
   if (!getActivityData()) return;
   dashboardView.newestActivityView(
     () => {
@@ -62,7 +61,7 @@ export const newestController = () => {
 };
 
 // top category
-export const topCategoryController = () => {
+const topCategoryController = () => {
   if (!getActivityData()) return;
   const { categoryName, categoryTotal } = topCategoryModel();
 
@@ -79,12 +78,12 @@ export const topCategoryController = () => {
 };
 
 // productivity time today
-export const productivityTodayController = () => {
+const productivityTodayController = () => {
   dashboardView.productyTime(productivityTodayModel);
 };
 
 // total activity this week
-export const getWeekController = () => {
+const getWeekController = () => {
   dashboardView.totalActivityWeek(
     statusActivityWeek,
     totalActivityThisWeek,
@@ -93,7 +92,7 @@ export const getWeekController = () => {
 };
 
 // weekly activity chart
-export const weeklyActivityCartController = () => {
+const weeklyActivityCartController = () => {
   if (!getActivityData()) return;
 
   const weeklyActivity = getLastWeek().thisWeek.map((day) => day.length);
@@ -110,7 +109,7 @@ export const weeklyActivityCartController = () => {
 };
 
 // handle summaries contents
-export const sumTotalActivities = () => {
+const sumTotalActivities = () => {
   dashboardView.summaryTotalActivities((activities) => {
     activities = activityData.length;
 
@@ -119,7 +118,7 @@ export const sumTotalActivities = () => {
 };
 
 // activities differences (week)
-export const activitiesDifferencesController = () => {
+const activitiesDifferencesController = () => {
   if (!totalLastTwoWeek()) return;
   const { totalThisWeek, totalLastWeek, totalLasTwotWeeks } =
     totalLastTwoWeek();
@@ -135,7 +134,7 @@ export const activitiesDifferencesController = () => {
 };
 
 // activities this vs last week chart
-export const thisVsLastWeekActivityController = () => {
+const thisVsLastWeekActivityController = () => {
   if (!totalLastTwoWeek()) return;
 
   const { totalThisWeek, totalLastWeek, totalLasTwotWeeks } =
@@ -156,7 +155,7 @@ export const thisVsLastWeekActivityController = () => {
 };
 
 // weather status
-export const weatherStatusController = async () => {
+const weatherStatusController = async () => {
   try {
     const { isDay, code, temp, condition } = await weatherStatusModel();
 
@@ -167,4 +166,39 @@ export const weatherStatusController = async () => {
   } catch (error) {
     console.error(error);
   }
+};
+
+export const init = () => {
+  // list of activities
+  listOfActivityController();
+  sortingActivityList();
+  goToActivityController();
+
+  // top category
+  topCategoryController();
+
+  // newest activity
+  newestController();
+
+  // productivity time today
+  productivityTodayController();
+
+  // activities this week
+  getWeekController();
+
+  // weekly activity chart
+  weeklyActivityCartController();
+
+  // SUMMARIES CONTENTS
+  // total activity (all time)
+  sumTotalActivities();
+
+  // activities differences (week)
+  activitiesDifferencesController();
+
+  // weather status
+  weatherStatusController();
+
+  // activities this vs lat week chart
+  thisVsLastWeekActivityController();
 };

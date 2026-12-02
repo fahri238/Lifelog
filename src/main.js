@@ -14,49 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
   settingController.init();
 
   // DASHBOARD MENU
-  // list of activities
-  dashboardController.listOfActivityController();
-  dashboardController.sortingActivityList();
-  dashboardController.goToActivityController();
-
-  // top category
-  dashboardController.topCategoryController();
-
-  // newest activity
-  dashboardController.newestController();
-
-  // productivity time today
-  dashboardController.productivityTodayController();
-
-  // activities this week
-  dashboardController.getWeekController();
-
-  // weekly activity chart
-  dashboardController.weeklyActivityCartController();
-
-  // SUMMARIES CONTENTS
-  // total activity (all time)
-  dashboardController.sumTotalActivities();
-
-  // activities differences (week)
-  dashboardController.activitiesDifferencesController();
-
-  // weather status
-  dashboardController.weatherStatusController();
-
-  // activities this vs lat week chart
-  dashboardController.thisVsLastWeekActivityController();
-
+  dashboardController.init();
+  
   // ADD ACTIVITY MENU
-  addActivityController.livePreviewController();
-  addActivityController.addActivityController();
+  addActivityController.init();
 
   // ACTIVTIES MENU
-  activitiesController.detailActivityController();
-  activitiesController.renderActivityList();
-  activitiesController.editActivityController();
-  activitiesController.deleteActivityController();
-  activitiesController.categoriesController();
+  activitiesController.init();
 
   // sorting
   sortingController.sortingDefaultController();

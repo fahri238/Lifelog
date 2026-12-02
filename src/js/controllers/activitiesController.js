@@ -9,15 +9,16 @@ import {
 import { processdailyCounter } from "../model/activityManager";
 import activitiesView from "../views/activitiesView";
 import addActivityView from "../views/addActivityView";
+import { renderSelectInputCategory } from "../views/components/selectInputCategory";
 
-export const detailActivityController = () => {
+const detailActivityController = () => {
   const activityData = state.activities;
 
   if (!activityData) return;
   activitiesView.renderDetailActivity(activityData);
 };
 
-export const editActivityController = () => {
+const editActivityController = () => {
   const activityData = state.activities;
 
   activitiesView.openEditActivites(getActivityData);
@@ -26,7 +27,7 @@ export const editActivityController = () => {
   });
 };
 
-export const deleteActivityController = () => {
+const deleteActivityController = () => {
   const activityData = state.activities;
   const { currentCount, stateDailyGoal } = processdailyCounter();
   addActivityView.renderDailyGoal(currentCount, stateDailyGoal);
@@ -42,7 +43,7 @@ export const deleteActivityController = () => {
   });
 };
 
-export const renderActivityList = () => {
+const renderActivityList = () => {
   const activityData = state.activities;
   if (activityData) {
     activityData.forEach((activity) => {
@@ -51,10 +52,19 @@ export const renderActivityList = () => {
   }
 };
 
-export const categoriesController = () => {
+const categoriesController = () => {
   const categories = getCategories().map((item) => item.category);
   const activityData = state.activities;
 
   activitiesView.renderCategoryTab([...categories].reverse());
+  renderSelectInputCategory(categories);
   activitiesView.categories(activityData);
+};
+
+export const init = () => {
+  detailActivityController();
+  renderActivityList();
+  editActivityController();
+  deleteActivityController();
+  categoriesController();
 };
