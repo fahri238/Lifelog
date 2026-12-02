@@ -181,7 +181,7 @@ class SettingsView {
 
   // APP PREFERENCES
   _timeFormatToggle = document.querySelector("#time-format-toggle");
-  
+
   initialTimeFormatView(is24HourFormat) {
     this._timeFormatToggle.checked = is24HourFormat;
   }

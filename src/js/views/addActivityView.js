@@ -25,6 +25,48 @@ class AddActivityViews extends FormView {
     this._formActionBtn = document.querySelector(".btn-form--clear");
   }
 
+  renderHourMinInput(is24Format) {
+    const startPeriod = document.querySelector("#start-period");
+    const endPeriod = document.querySelector("#end-period");
+
+    if (!is24Format) {
+      [startPeriod, endPeriod].forEach((period) =>
+        period.classList.toggle("hidden"),
+      );
+    } else {
+      [startPeriod, endPeriod].forEach((period) =>
+        period.classList.toggle("hidden"),
+      );
+    }
+  }
+
+  timeInput(is24Format) {
+    const hourInputs = document.querySelectorAll(".input-hour");
+    const minuteInputs = document.querySelectorAll(".input-minute");
+    const hours = Array.from({ length: is24Format ? 24 : 12 }, (_, i) => i);
+    const minutes = Array.from({ length: 60 }, (_, i) => i);
+
+    console.log(hours);
+
+    hours.forEach((number) => {
+      hourInputs.forEach((inputEl) => {
+        inputEl.insertAdjacentHTML(
+          "afterbegin",
+          `<option value="">${number}</option>`,
+        );
+      });
+    });
+
+    minutes.forEach((number) => {
+      minuteInputs.forEach((inputEl) => {
+        inputEl.insertAdjacentHTML(
+          "afterbegin",
+          `<option value="">${number}</option>`,
+        );
+      });
+    });
+  }
+
   _updateDuration(handlerTime) {
     if (!this._inputStartTime.value || !this._inputEndTime.value) return;
     this._previewDuration.textContent = handlerTime(

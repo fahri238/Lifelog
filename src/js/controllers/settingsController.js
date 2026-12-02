@@ -13,6 +13,7 @@ import {
 import { addCategoryModel } from "../model/settingsModel";
 import { getActivityData, getCategories } from "../model/state";
 import activitiesView from "../views/activitiesView";
+import addActivityView from "../views/addActivityView";
 import { renderSelectInputCategory } from "../views/components/selectInputCategory";
 import DashboardView from "../views/DashboardView";
 import SettingView from "../views/SettingView";
@@ -87,9 +88,14 @@ const timeFormatController = () => {
 
   SettingView.setTimeFormat((is24HourFormat) => {
     setTimeFormatInput(is24HourFormat);
+    refreshHourMinFormat();
   });
 
-  
+  addActivityView.timeInput(getTimeFormatToggle());
+};
+
+const refreshHourMinFormat = () => {
+  addActivityView.renderHourMinInput(getTimeFormatToggle());
 };
 
 export const init = () => {
