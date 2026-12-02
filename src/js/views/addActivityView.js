@@ -29,14 +29,17 @@ class AddActivityViews extends FormView {
     const startPeriod = document.querySelector("#start-period");
     const endPeriod = document.querySelector("#end-period");
 
+    
     if (!is24Format) {
       [startPeriod, endPeriod].forEach((period) =>
         period.classList.toggle("hidden"),
       );
+      return Array.from({ length: 12 }, (_, i) => i);
     } else {
       [startPeriod, endPeriod].forEach((period) =>
         period.classList.toggle("hidden"),
       );
+      return Array.from({ length: 24 }, (_, i) => i);
     }
   }
 
@@ -46,7 +49,8 @@ class AddActivityViews extends FormView {
     const hours = Array.from({ length: is24Format ? 24 : 12 }, (_, i) => i);
     const minutes = Array.from({ length: 60 }, (_, i) => i);
 
-    console.log(hours);
+    console.log(is24Format);
+    console.log(hours.length);
 
     hours.forEach((number) => {
       hourInputs.forEach((inputEl) => {

@@ -88,14 +88,15 @@ const timeFormatController = () => {
 
   SettingView.setTimeFormat((is24HourFormat) => {
     setTimeFormatInput(is24HourFormat);
-    refreshHourMinFormat();
+    refreshHourMinFormat(is24HourFormat);
   });
 
   addActivityView.timeInput(getTimeFormatToggle());
 };
 
-const refreshHourMinFormat = () => {
-  addActivityView.renderHourMinInput(getTimeFormatToggle());
+const refreshHourMinFormat = (is24Format) => {
+  addActivityView.renderHourMinInput(is24Format);
+  addActivityView.timeInput(is24Format);
 };
 
 export const init = () => {

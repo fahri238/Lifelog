@@ -25,12 +25,7 @@ const addActivityController = () => {
   addActivityView.resetForm();
 };
 
-const timeInputController = () => {
-  addActivityView.timeInput();
-};
-
 export const init = () => {
-  timeInputController();
   livePreviewController();
   addActivityController();
 };
