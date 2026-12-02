@@ -125,3 +125,7 @@ export const getTimeFormatToggle = () => {
 
   return JSON.parse(timeFormat);
 };
+
+export const setTimeFormatInput = (is24HourFormat) => {
+  localStorage.setItem(TIME_FORMAT_KEY, JSON.stringify(is24HourFormat));
+};

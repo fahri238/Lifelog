@@ -7,6 +7,7 @@ import {
   getUserProfile,
   initialCategoryModel,
   initialTimeFormat,
+  setTimeFormatInput,
   userProfileModel,
 } from "../model/settingsModel";
 import { addCategoryModel } from "../model/settingsModel";
@@ -18,7 +19,7 @@ import SettingView from "../views/SettingView";
 
 const initialValues = () => {
   initialCategoryModel();
-  initialTimeFormat()
+  initialTimeFormat();
 };
 
 // USER PROFILE
@@ -82,16 +83,20 @@ const deleteCategoryController = () => {
 
 // APP PREFERENCES
 const timeFormatController = () => {
-  getTimeFormatToggle();
+  SettingView.initialTimeFormatView(getTimeFormatToggle());
+
+  SettingView.setTimeFormat((is24HourFormat) => {
+    setTimeFormatInput(is24HourFormat);
+  });
 
   
-}
+};
 
-export const init = () => { 
+export const init = () => {
   initialValues();
   userSettingController();
   addCategoryController();
   editCategoryController();
   deleteCategoryController();
-  timeFormatController()
+  timeFormatController();
 };

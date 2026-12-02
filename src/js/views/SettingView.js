@@ -178,6 +178,19 @@ class SettingsView {
 
     this._categoryListContainer.insertAdjacentHTML("afterbegin", markupList);
   }
+
+  // APP PREFERENCES
+  _timeFormatToggle = document.querySelector("#time-format-toggle");
+  
+  initialTimeFormatView(is24HourFormat) {
+    this._timeFormatToggle.checked = is24HourFormat;
+  }
+
+  setTimeFormat(handler) {
+    this._timeFormatToggle.addEventListener("change", () => {
+      handler(this._timeFormatToggle.checked);
+    });
+  }
 }
 
 export default new SettingsView();
