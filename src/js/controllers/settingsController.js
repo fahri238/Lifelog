@@ -3,8 +3,10 @@ import { getNewestActivity } from "../model/dashboardModel";
 import {
   deleteCategoryModel,
   editCategoryModel,
+  getTimeFormatToggle,
   getUserProfile,
   initialCategoryModel,
+  initialTimeFormat,
   userProfileModel,
 } from "../model/settingsModel";
 import { addCategoryModel } from "../model/settingsModel";
@@ -14,8 +16,9 @@ import { renderSelectInputCategory } from "../views/components/selectInputCatego
 import DashboardView from "../views/DashboardView";
 import SettingView from "../views/SettingView";
 
-const initialDefaultCategory = () => {
+const initialValues = () => {
   initialCategoryModel();
+  initialTimeFormat()
 };
 
 // USER PROFILE
@@ -77,10 +80,18 @@ const deleteCategoryController = () => {
   });
 };
 
-export const init = () => {
-  initialDefaultCategory();
+// APP PREFERENCES
+const timeFormatController = () => {
+  getTimeFormatToggle();
+
+  
+}
+
+export const init = () => { 
+  initialValues();
   userSettingController();
   addCategoryController();
   editCategoryController();
   deleteCategoryController();
+  timeFormatController()
 };
