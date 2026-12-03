@@ -26,6 +26,15 @@ export const formatedHoursMinutes = (time) => {
   return hoursFormatted.format(hoursObject);
 };
 
+// 1:0 => 01:00
+export const format2DigitHourMin = (hourAndMin) => {
+  // 1:0
+  const formatted = hourAndMin.split(":").map((el) => el.padStart(2, "0"));
+
+  // 01:00
+  return `${formatted[0]}:${formatted[1]}`;
+};
+
 export const getIdActivity = () => {
   return Date.now();
 };

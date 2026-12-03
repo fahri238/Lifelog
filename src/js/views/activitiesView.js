@@ -1,4 +1,4 @@
-import { formattedCreatedAt, formattedDate } from "../helpers/format.js";
+import { format2DigitHourMin, formattedCreatedAt, formattedDate } from "../helpers/format.js";
 import * as activityManager from "../model/activityManager.js";
 import FormView from "./FormView.js";
 import {
@@ -48,7 +48,7 @@ class ActivitiesViews extends FormView {
     this._detailCategory.className = `badge-category ${this.generateColorBadge(activity.category)}`;
     this._detailTitle.textContent = activity.title;
     this._detailDate.textContent = formattedDate(activity.date);
-    this._detailDuration.textContent = `${activity.startTime} - ${activity.endTime}`;
+    this._detailDuration.textContent = `${format2DigitHourMin(activity.startTime)} - ${format2DigitHourMin(activity.endTime)}`;
     this._detailTimeSesstion.textContent = activity.duration;
     this._detailNotes.textContent = activity.description;
     this._detailCreatedAt.textContent = formattedCreatedAt(activity.createdAt);

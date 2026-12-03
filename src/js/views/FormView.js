@@ -25,8 +25,8 @@ export default class FormView {
       e.preventDefault();
 
       // formatted time value
-      const inputStartTime = `${this._inputStartHour.value} : ${this._inputStartMinute.value}`;
-      const inputEndTime = `${this._inputEndHour.value} : ${this._inputEndMinute.value}`;
+      const inputStartTime = `${this._inputStartHour.value}:${this._inputStartMinute.value}`;
+      const inputEndTime = `${this._inputEndHour.value}:${this._inputEndMinute.value}`;
 
       // form Data submit
       const formData = {
@@ -35,7 +35,7 @@ export default class FormView {
         category: this._inputCategory.value,
         date: this._inputDate.value,
         startTime: inputStartTime,
-        endTime: inputStartTime,
+        endTime: inputEndTime,
         description: this._inputDescription.value,
         duration: activityManager.countTimeDifference(
           inputStartTime,

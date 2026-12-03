@@ -1,7 +1,7 @@
 import { getActivityData } from "./state";
 import { getTodayDateString } from "../helpers/utils";
-import { formattedDuration } from "../helpers/format";
-import { getTodayRange } from "./activityManager";
+import { formattedDuration, getDurationMin } from "../helpers/format";
+import { countDuration, getTodayRange } from "./activityManager";
 
 
 // DASHBOARD
