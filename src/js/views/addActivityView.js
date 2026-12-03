@@ -18,11 +18,15 @@ class AddActivityViews extends FormView {
     this._inputTitle = document.getElementById("activity-title");
     this._inputCategory = document.getElementById("activity-category");
     this._inputDate = document.getElementById("activity-date");
-    this._inputStartTime = document.getElementById("activity-start");
-    this._inputEndTime = document.getElementById("activity-end");
     this._inputDescription = document.getElementById("activity-notes");
     this._formInput = document.getElementById("new-activity-form");
     this._formActionBtn = document.querySelector(".btn-form--clear");
+
+    this._inputStartHour = document.querySelector("#start-hour");
+    this._inputStartMinute = document.querySelector("#start-minute");
+
+    this._inputEndHour = document.querySelector("#end-hour");
+    this._inputEndMinute = document.querySelector("#end-minute");
   }
 
   renderHourMinInput(is24Format) {
@@ -60,7 +64,7 @@ class AddActivityViews extends FormView {
       hourInputs.forEach((inputEl) => {
         inputEl.insertAdjacentHTML(
           "afterbegin",
-          `<option value="${number}" class="option-hour">${number}</option>`,
+          `<option value="${number}" class="option-hour">${Number(number)}</option>`,
         );
       });
     });
@@ -71,17 +75,19 @@ class AddActivityViews extends FormView {
       minuteInputs.forEach((inputEl) => {
         inputEl.insertAdjacentHTML(
           "afterbegin",
-          `<option value="${number}" class="option-minute">${number}</option>`,
+          `<option value="${number}" class="option-minute">${Number(number)}</option>`,
         );
       });
     });
   }
 
   _updateDuration(handlerTime) {
-    if (!this._inputStartTime.value || !this._inputEndTime.value) return;
+    const inputStartTime = `${this._inputStartHour.value} : ${this._inputStartMinute.value}`;
+    const inputEndTime = `${this._inputEndHour.value} : ${this._inputEndMinute.value}`;
+
     this._previewDuration.textContent = handlerTime(
-      this._inputStartTime.value,
-      this._inputEndTime.value,
+      inputStartTime,
+      inputEndTime,
     );
   }
 
@@ -114,7 +120,12 @@ class AddActivityViews extends FormView {
       this._previewCategory.className = `label ${this.generateColorBadge(getCategory)}`;
     });
 
-    [this._inputStartTime, this._inputEndTime].forEach((input) => {
+    [
+      this._inputStartHour,
+      this._inputStartMinute,
+      this._inputEndHour,
+      this._inputEndMinute,
+    ].forEach((input) => {
       input.addEventListener("change", () => {
         this._updateDuration(handlerTime);
       });

@@ -6,28 +6,40 @@ export default class FormView {
   _inputTitle;
   _inputCategory;
   _inputDate;
-  _inputStartTime;
-  _inputEndTime;
   _inputDescription;
   _formInput;
   _formActionBtn;
   _currentActivity;
 
+  _inputStartTime;
+  _inputEndTime;
+
+  _inputStartHour;
+  _inputStartMinute;
+
+  _inputEndHour;
+  _inputEndMinute;
+
   formData(handlerSaveData) {
     this._formInput.addEventListener("submit", (e) => {
       e.preventDefault();
 
+      // formatted time value
+      const inputStartTime = `${this._inputStartHour.value} : ${this._inputStartMinute.value}`;
+      const inputEndTime = `${this._inputEndHour.value} : ${this._inputEndMinute.value}`;
+
+      // form Data submit
       const formData = {
         id: getIdActivity(),
         title: this._inputTitle.value,
         category: this._inputCategory.value,
         date: this._inputDate.value,
-        startTime: this._inputStartTime.value,
-        endTime: this._inputEndTime.value,
+        startTime: inputStartTime,
+        endTime: inputStartTime,
         description: this._inputDescription.value,
         duration: activityManager.countTimeDifference(
-          this._inputStartTime.value,
-          this._inputEndTime.value,
+          inputStartTime,
+          inputEndTime,
         ),
         createdAt: getTimeNow(),
       };
