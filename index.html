@@ -43,15 +43,15 @@
           >
         </li>
         <li>
-          <a href="#add-activity" class="menu">
-            <i class="bi-clipboard-plus bi menu__icon"></i>
+          <a href="#add-activity" class="menu menu__focus">
+            <i class="bi-clipboard-plus-fill bi menu__icon"></i>
             <!-- <i class="bi bi-clipboard-plus-fill menu__icon"></i> -->
             Add Activity</a
           >
         </li>
         <li>
-          <a href="#settings" class="menu menu__focus">
-            <i class="bi-gear-fill bi bi menu__icon"></i>
+          <a href="#settings" class="menu">
+            <i class="bi-gear bi bi menu__icon"></i>
             <!-- <i class="bi bi-gear-fill menu__icon"></i> -->
             Settings</a
           >
@@ -365,10 +365,7 @@
       </div>
     </section>
 
-    <section
-      id="add-activity"
-      class="section-add-activity section-container hidden"
-    >
+    <section id="add-activity" class="section-add-activity section-container">
       <div class="section__header">
         <h2 class="title">Add Your New Activity</h2>
       </div>
@@ -428,28 +425,65 @@
                   />
                 </div>
               </div>
+
+              <!-- TIME SESSION INPUT -->
               <div class="form-group">
-                <label for="activity-start">Start Time</label>
-                <div class="input-wrapper">
+                <label for="start-hour">Start Time</label>
+                <div
+                  class="input-wrapper time-field"
+                  role="group"
+                  aria-label="Start time"
+                >
                   <i class="bi bi-play-circle input-icon"></i>
-                  <input
-                    type="time"
-                    id="activity-start"
-                    name="activity-start"
-                    required
-                  />
+                  <select
+                    id="start-hour"
+                    class="time-field__select input-hour"
+                    aria-label="Hour"
+                  ></select>
+                  <span class="time-field__sep">:</span>
+                  <select
+                    id="start-minute"
+                    class="time-field__select input-minute"
+                    aria-label="Minute"
+                  ></select>
+                  <select
+                    id="start-period"
+                    class="time-field__select hidden"
+                    aria-label="AM or PM"
+                  >
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
                 </div>
               </div>
+
               <div class="form-group">
-                <label for="activity-end">End Time</label>
-                <div class="input-wrapper">
+                <label for="end-hour">End Time</label>
+                <div
+                  class="input-wrapper time-field"
+                  role="group"
+                  aria-label="end time"
+                >
                   <i class="bi bi-stop-circle input-icon"></i>
-                  <input
-                    type="time"
-                    id="activity-end"
-                    name="activity-end"
-                    required
-                  />
+                  <select
+                    id="end-hour"
+                    class="time-field__select input-hour"
+                    aria-label="Hour"
+                  ></select>
+                  <span class="time-field__sep">:</span>
+                  <select
+                    id="end-minute"
+                    class="time-field__select input-minute"
+                    aria-label="Minute"
+                  ></select>
+                  <select
+                    id="end-period"
+                    class="time-field__select hidden"
+                    aria-label="AM or PM"
+                  >
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -563,7 +597,7 @@
       </div>
     </section>
 
-    <section id="settings" class="section-settings section-container">
+    <section id="settings" class="section-settings section-container hidden">
       <div class="section__header">
         <h2 class="title">Settings & Preferences</h2>
       </div>
@@ -762,28 +796,64 @@
               />
             </div>
           </div>
+          <!-- TIME SESSION INPUT -->
           <div class="form-group">
-            <label for="activity-start">Start Time</label>
-            <div class="input-wrapper">
+            <label for="start-hour">Start Time</label>
+            <div
+              class="input-wrapper time-field"
+              role="group"
+              aria-label="Start time"
+            >
               <i class="bi bi-play-circle input-icon"></i>
-              <input
-                type="time"
-                id="activity-start-edit"
-                name="activity-start"
-                required
-              />
+              <select
+                id="start-hour-edit"
+                class="time-field__select input-hour"
+                aria-label="Hour"
+              ></select>
+              <span class="time-field__sep">:</span>
+              <select
+                id="start-minute-edit"
+                class="time-field__select input-minute"
+                aria-label="Minute"
+              ></select>
+              <select
+                id="start-period-edit"
+                class="time-field__select hidden"
+                aria-label="AM or PM"
+              >
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
             </div>
           </div>
+
           <div class="form-group">
-            <label for="activity-end">End Time</label>
-            <div class="input-wrapper">
+            <label for="end-hour-edit">End Time</label>
+            <div
+              class="input-wrapper time-field"
+              role="group"
+              aria-label="end time"
+            >
               <i class="bi bi-stop-circle input-icon"></i>
-              <input
-                type="time"
-                id="activity-end-edit"
-                name="activity-end"
-                required
-              />
+              <select
+                id="end-hour-edit"
+                class="time-field__select input-hour"
+                aria-label="Hour"
+              ></select>
+              <span class="time-field__sep">:</span>
+              <select
+                id="end-minute-edit"
+                class="time-field__select input-minute"
+                aria-label="Minute"
+              ></select>
+              <select
+                id="end-period-edit"
+                class="time-field__select hidden"
+                aria-label="AM or PM"
+              >
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
             </div>
           </div>
         </div>

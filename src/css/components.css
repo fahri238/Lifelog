@@ -1146,7 +1146,7 @@ ul.row-container::-webkit-scrollbar {
 }
 
 .form-group--grow {
-  flex-grow: 1; /* Membuat textarea mengisi sisa ruang bawah */
+  flex-grow: 1; 
   display: flex;
   flex-direction: column;
 }
@@ -1189,10 +1189,51 @@ ul.row-container::-webkit-scrollbar {
   transition: all 0.3s ease;
 }
 
+/* Kotaknya = field. Padding disamakan dengan input lain */
+.time-field {
+  gap: 4px;
+  padding: 12px 14px 12px 42px;
+  border: 2px solid var(--color-neutral-1);
+  border-radius: var(--border-radius-default);
+  background-color: #fdfdfd;
+  transition: all 0.3s ease;
+}
+
+.time-field:focus-within {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-opacity);
+  box-shadow: 0 0 0 4px rgba(123, 97, 255, 0.1);
+}
+
+.activity-form .time-field__select {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Cegah aturan :focus select bawaan menimpa */
+.activity-form .time-field__select:focus {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.time-field__sep {
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-semi-bold);
+  color: var(--color-neutral-4);
+}
+
 .activity-form textarea {
-  padding-left: 14px; /* Textarea tidak pakai ikon di dalam */
+  padding-left: 14px; 
   resize: none;
-  flex-grow: 1; /* Mengisi tinggi penuh */
+  flex-grow: 1; 
 }
 
 .activity-form input:focus,

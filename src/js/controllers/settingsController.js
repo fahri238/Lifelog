@@ -3,19 +3,25 @@ import { getNewestActivity } from "../model/dashboardModel";
 import {
   deleteCategoryModel,
   editCategoryModel,
+  getTimeFormatToggle,
   getUserProfile,
   initialCategoryModel,
+  initialTimeFormat,
+  setTimeFormatInput,
   userProfileModel,
 } from "../model/settingsModel";
 import { addCategoryModel } from "../model/settingsModel";
 import { getActivityData, getCategories } from "../model/state";
 import activitiesView from "../views/activitiesView";
+import addActivityView from "../views/addActivityView";
 import { renderSelectInputCategory } from "../views/components/selectInputCategory";
 import DashboardView from "../views/DashboardView";
 import SettingView from "../views/SettingView";
 
-const initialDefaultCategory = () => {
+const initialValues = () => {
   initialCategoryModel();
+  initialTimeFormat();
+  refreshHourFormat();
 };
 
 // USER PROFILE
@@ -77,10 +83,29 @@ const deleteCategoryController = () => {
   });
 };
 
+// APP PREFERENCES
+const timeFormatController = () => {
+  SettingView.initialTimeFormatView(getTimeFormatToggle());
+
+  SettingView.setTimeFormat((is24HourFormat) => {
+    setTimeFormatInput(is24HourFormat);
+    refreshHourFormat();
+  });
+
+  addActivityView.timeInput(getTimeFormatToggle());
+};
+
+const refreshHourFormat = () => {
+  // console.log(getTimeFormatToggle())
+  addActivityView.renderHourMinInput(getTimeFormatToggle());
+  addActivityView.timeInput(getTimeFormatToggle());
+};
+
 export const init = () => {
-  initialDefaultCategory();
+  initialValues();
   userSettingController();
   addCategoryController();
   editCategoryController();
   deleteCategoryController();
+  timeFormatController();
 };

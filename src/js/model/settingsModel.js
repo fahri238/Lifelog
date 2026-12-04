@@ -1,5 +1,10 @@
 import { getActivityData, state } from "./state";
-import { ACTIVITIES_KEY, CATEGORIES_KEY, USER_PROFILE_KEY } from "../config";
+import {
+  ACTIVITIES_KEY,
+  CATEGORIES_KEY,
+  TIME_FORMAT_KEY,
+  USER_PROFILE_KEY,
+} from "../config";
 import { getCategories } from "./state";
 
 // Base Category (Default)
@@ -104,4 +109,23 @@ export const deleteCategoryModel = (category) => {
   const categories = getCategories();
   categories.splice(getCategoryIndex, 1);
   localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+};
+
+// APP PREFERENCES
+export const initialTimeFormat = () => {
+  const existingData = localStorage.getItem(TIME_FORMAT_KEY);
+
+  if (!existingData) {
+    localStorage.setItem(TIME_FORMAT_KEY, "true");
+  }
+};
+
+export const getTimeFormatToggle = () => {
+  const timeFormat = localStorage.getItem(TIME_FORMAT_KEY);
+
+  return JSON.parse(timeFormat);
+};
+
+export const setTimeFormatInput = (is24HourFormat) => {
+  localStorage.setItem(TIME_FORMAT_KEY, JSON.stringify(is24HourFormat));
 };

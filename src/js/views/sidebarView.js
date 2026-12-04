@@ -3,8 +3,9 @@ class SidebarView {
   menusEl = document.querySelectorAll(".menu");
   contentsEl = document.querySelectorAll(".section-container");
   iconsEl = document.querySelectorAll(".menu__icon");
+  _activitiesContainer = document.querySelector("#activities");
 
-  setFocusMenu() {
+  setFocusMenu(handler) {
     this.parentEl.addEventListener("click", (e) => {
       e.preventDefault();
       const selectEl = e.target.closest(".menu");
@@ -30,6 +31,10 @@ class SidebarView {
       // selected content
       const targetContent = document.querySelector(targetId);
       if (targetContent) targetContent.classList.remove("hidden");
+
+      // default detail value, when activities container get clicked
+      if (!this._activitiesContainer.classList.contains("hidden"))
+        return handler();
     });
   }
 

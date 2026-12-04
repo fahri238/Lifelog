@@ -1,4 +1,4 @@
-import { dateSorting } from "../model/activityManager";
+import { getTimeFormatToggle } from "../model/settingsModel";
 
 export const _numbersOnly = (numbers) => {
   return numbers.replace(/\D/g, "");
@@ -24,6 +24,46 @@ export const formatedHoursMinutes = (time) => {
   });
 
   return hoursFormatted.format(hoursObject);
+};
+
+// 19 => 7PM, 6 => 6AM
+const toAmPmFormat = (hour) => {
+  const hourNumb = Number(hour);
+  if (getTimeFormatToggle()) return hourNumb;
+
+  const pmHour = hourNumb % 12;
+  return hourNumb > 12
+    ? String(pmHour).padStart(2, "0")
+    : String(hourNumb).padStart(2, "0");
+};
+
+// 24 format = 1:0 => 01:00, AM/PM format = 19:00 => 07:00
+export const format2DigitHourMin = (hourAndMin) => {
+  // 1:0
+  const formatted = hourAndMin
+    .replaceAll(" ", "")
+    .split(":")
+    .map((el) => el.padStart(2, "0"));
+
+  // [01,00]
+  const [hour, min] = formatted.slice(0, 2);
+
+  const isAm = Number(hour) < 12 ? "AM" : "PM";
+  const format24 = `${hour}:${min}`;
+  const formatAmPM = `${toAmPmFormat(hour)}:${min} ${isAm}`;
+
+  return getTimeFormatToggle() ? format24 : formatAmPM;
+};
+
+export const tiemFormatConverter = (hourMin) => {
+  const [hour, min] = hourMin.replaceAll(" ", "").split(":");
+
+  // return 24H format
+  if (getTimeFormatToggle()) return { hour: hour, min: min };
+
+  const periodConverter = hour < 12 ? "AM" : "PM";
+  const AmPmConverter = hour < 12 ? hour : hour % 12;
+  return { hour: AmPmConverter, min: min, period: periodConverter };
 };
 
 export const getIdActivity = () => {
@@ -53,4 +93,17 @@ export const formattedDuration = (duration) => {
 
   const formatted = `${String(getHour).padStart(2, "0")}h ${String(getMinutes).padStart(2, "0")}m`;
   return formatted;
+};
+
+// 5AM => 5, 5PM => 17
+export const to24HourFormat = (
+  hour,
+  period = null,
+  is24Format = getTimeFormatToggle(),
+) => {
+  const hourNumb = Number(hour);
+  if (is24Format || !period) return hourNumb;
+
+  const baseHour = hourNumb % 12;
+  return period === "PM" ? 12 + baseHour : baseHour;
 };

@@ -3,6 +3,9 @@ export const ACTIVITIES_KEY = "activity_data";
 export const CATEGORIES_KEY = "categories";
 export const USER_PROFILE_KEY = "user-profile";
 
+// true : 24 Hours, false : 12 AM/PM
+export const TIME_FORMAT_KEY = "twenty-four-format";
+
 export const NOW = new Date();
 export const DEFAULT_TIME = `${String(NOW.getHours()).padStart(2, "0")}:${String(NOW.getMinutes()).padStart(2, "0")}`;
 

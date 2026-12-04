@@ -1,4 +1,10 @@
-import { formattedCreatedAt, formattedDate } from "../helpers/format.js";
+import {
+  format2DigitHourMin,
+  formattedCreatedAt,
+  formattedDate,
+  tiemFormatConverter,
+  to24HourFormat,
+} from "../helpers/format.js";
 import * as activityManager from "../model/activityManager.js";
 import FormView from "./FormView.js";
 import {
@@ -32,8 +38,18 @@ class ActivitiesViews extends FormView {
     this._inputTitle = document.getElementById("activity-title-edit");
     this._inputCategory = document.getElementById("activity-category-edit");
     this._inputDate = document.getElementById("activity-date-edit");
-    this._inputStartTime = document.getElementById("activity-start-edit");
-    this._inputEndTime = document.getElementById("activity-end-edit");
+
+    this._startPeriod = document.querySelector("#start-period-edit");
+    this._endPeriod = document.querySelector("#end-period-edit");
+
+    this._inputStartHour = document.querySelector("#start-hour-edit");
+    this._inputStartMinute = document.querySelector("#start-minute-edit");
+    this._startPeriod = document.querySelector("#start-period-edit");
+
+    this._inputEndHour = document.querySelector("#end-hour-edit");
+    this._inputEndMinute = document.querySelector("#end-minute-edit");
+    this._endPeriod = document.querySelector("#end-period-edit");
+
     this._inputDescription = document.getElementById("activity-notes-edit");
     this._formInput = document.getElementById("edit-activity-form");
     this._formActionBtn = document.querySelector(".btn-form--close");
@@ -48,8 +64,8 @@ class ActivitiesViews extends FormView {
     this._detailCategory.className = `badge-category ${this.generateColorBadge(activity.category)}`;
     this._detailTitle.textContent = activity.title;
     this._detailDate.textContent = formattedDate(activity.date);
-    this._detailDuration.textContent = `${activity.startTime} - ${activity.endTime}`;
-    this._detailTimeSesstion.textContent = activity.duration;
+    this._detailDuration.textContent = activity.duration;
+    this._detailTimeSesstion.textContent = `${format2DigitHourMin(activity.startTime)} - ${format2DigitHourMin(activity.endTime)}`;
     this._detailNotes.textContent = activity.description;
     this._detailCreatedAt.textContent = formattedCreatedAt(activity.createdAt);
   }
@@ -192,17 +208,22 @@ class ActivitiesViews extends FormView {
     this._formInput.addEventListener("submit", (e) => {
       e.preventDefault();
 
+      const inputStartTime = `${to24HourFormat(this._inputStartHour.value, this._startPeriod.value)} : ${this._inputStartMinute.value}`;
+      const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`;
+
       this._editedData = {
         id: this._currentActivity.id,
         title: this._inputTitle.value,
         category: this._inputCategory.value,
         date: this._inputDate.value,
-        startTime: this._inputStartTime.value,
-        endTime: this._inputEndTime.value,
+
+        startTime: inputStartTime,
+        endTime: inputEndTime,
+
         description: this._inputDescription.value,
         duration: activityManager.countTimeDifference(
-          this._inputStartTime.value,
-          this._inputEndTime.value,
+          inputStartTime,
+          inputEndTime,
         ),
         createdAt: new Date(this._detailCreatedAt.textContent),
       };
@@ -226,8 +247,18 @@ class ActivitiesViews extends FormView {
     this._inputTitle.value = activity.title;
     this._inputCategory.value = activity.category;
     this._inputDate.value = activity.date;
-    this._inputStartTime.value = activity.startTime;
-    this._inputEndTime.value = activity.endTime;
+
+    console.log(tiemFormatConverter(activity.endTime));
+
+    this._inputStartHour.value = tiemFormatConverter(activity.startTime).hour;
+    this._inputStartMinute.value = tiemFormatConverter(activity.startTime).min;
+
+    this._inputEndHour.value = tiemFormatConverter(activity.endTime).hour;
+    this._inputEndMinute.value = tiemFormatConverter(activity.endTime).min;
+
+    this._startPeriod.value = tiemFormatConverter(activity.startTime).period;
+    this._endPeriod.value = tiemFormatConverter(activity.endTime).period;
+
     this._inputDescription.value = activity.description;
   }
 
@@ -267,7 +298,7 @@ class ActivitiesViews extends FormView {
 
         showDeleteValidation(() => {
           activityEl.remove();
-          this._detailDefaultValue();
+          this.detailDefaultValue();
           handler(activityId);
           succesMessage("Activity has been deleted");
         });
@@ -275,7 +306,7 @@ class ActivitiesViews extends FormView {
     });
   }
 
-  _detailDefaultValue() {
+  detailDefaultValue() {
     this._detailContainer.dataset.id = "";
 
     this._detailCategory.textContent = "Category";

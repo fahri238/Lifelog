@@ -1,6 +1,7 @@
 import { formattedString } from "../helpers/utils";
 import { DAILY_GOAL } from "../config";
 import FormView from "./FormView";
+import { to24HourFormat } from "../helpers/format";
 
 class AddActivityViews extends FormView {
   _previewTitle = document.getElementById("preview-title");
@@ -18,18 +19,87 @@ class AddActivityViews extends FormView {
     this._inputTitle = document.getElementById("activity-title");
     this._inputCategory = document.getElementById("activity-category");
     this._inputDate = document.getElementById("activity-date");
-    this._inputStartTime = document.getElementById("activity-start");
-    this._inputEndTime = document.getElementById("activity-end");
     this._inputDescription = document.getElementById("activity-notes");
     this._formInput = document.getElementById("new-activity-form");
     this._formActionBtn = document.querySelector(".btn-form--clear");
+
+    this._inputStartHour = document.querySelector("#start-hour");
+    this._inputStartMinute = document.querySelector("#start-minute");
+
+    this._inputEndHour = document.querySelector("#end-hour");
+    this._inputEndMinute = document.querySelector("#end-minute");
+
+    this._startPeriod = document.querySelector("#start-period");
+    this._startPeriodEdit = document.querySelector("#start-period-edit");
+    this._endPeriod = document.querySelector("#end-period");
+    this._endPeriodEdit = document.querySelector("#end-period-edit");
+  }
+
+  renderHourMinInput(is24Format) {
+    if (!is24Format) {
+      [
+        this._startPeriod,
+        this._endPeriod,
+        this._startPeriodEdit,
+        this._endPeriodEdit,
+      ].forEach((period) => period.classList.remove("hidden"));
+      return Array.from({ length: 12 }, (_, i) => i);
+    } else {
+      [
+        this._startPeriod,
+        this._endPeriod,
+        this._startPeriodEdit,
+        this._endPeriodEdit,
+      ].forEach((period) => period.classList.add("hidden"));
+      return Array.from({ length: 24 }, (_, i) => i);
+    }
+  }
+
+  timeInput(is24Format) {
+    const hourInputs = document.querySelectorAll(".input-hour");
+    const minuteInputs = document.querySelectorAll(".input-minute");
+
+    const hoursLength = !is24Format ? 12 : 24;
+
+    const hours = Array.from({ length: hoursLength }, (_, i) =>
+      !is24Format ? i + 1 : i,
+    );
+
+    const minutes = Array.from({ length: 60 }, (_, i) => i);
+
+    const optionHour = document.querySelectorAll(".option-hour");
+    const optionMinute = document.querySelectorAll(".option-minute");
+
+    if (optionHour) optionHour.forEach((option) => option.remove());
+
+    hours.forEach((number) => {
+      hourInputs.forEach((inputEl) => {
+        inputEl.insertAdjacentHTML(
+          "afterbegin",
+          `<option value="${number}" class="option-hour">${Number(number)}</option>`,
+        );
+      });
+    });
+
+    if (optionMinute) optionMinute.forEach((option) => option.remove());
+
+    minutes.forEach((number) => {
+      minuteInputs.forEach((inputEl) => {
+        inputEl.insertAdjacentHTML(
+          "afterbegin",
+          `<option value="${number}" class="option-minute">${Number(number)}</option>`,
+        );
+      });
+    });
   }
 
   _updateDuration(handlerTime) {
-    if (!this._inputStartTime.value || !this._inputEndTime.value) return;
+    const inputStartTime = `${to24HourFormat(this._inputStartHour.value, this._startPeriod.value)} : ${this._inputStartMinute.value}`;
+    const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`;
+
     this._previewDuration.textContent = handlerTime(
-      this._inputStartTime.value,
-      this._inputEndTime.value,
+      inputStartTime,
+      inputEndTime,
     );
   }
 
@@ -62,11 +132,20 @@ class AddActivityViews extends FormView {
       this._previewCategory.className = `label ${this.generateColorBadge(getCategory)}`;
     });
 
-    [this._inputStartTime, this._inputEndTime].forEach((input) => {
-      input.addEventListener("change", () => {
-        this._updateDuration(handlerTime);
+    [
+      this._inputStartHour,
+      this._inputStartMinute,
+      this._inputEndHour,
+      this._inputEndMinute,
+      this._startPeriod,
+      this._endPeriod,
+    ]
+      .filter(Boolean)
+      .forEach((input) => {
+        input.addEventListener("change", () => {
+          this._updateDuration(handlerTime);
+        });
       });
-    });
 
     this._formInput.addEventListener("reset", () => {
       this._previewTitle.textContent = "Activity Title...";
