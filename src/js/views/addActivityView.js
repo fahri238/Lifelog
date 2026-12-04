@@ -1,6 +1,7 @@
 import { formattedString } from "../helpers/utils";
 import { DAILY_GOAL } from "../config";
 import FormView from "./FormView";
+import { to24HourFormat } from "../helpers/format";
 
 class AddActivityViews extends FormView {
   _previewTitle = document.getElementById("preview-title");
@@ -27,19 +28,19 @@ class AddActivityViews extends FormView {
 
     this._inputEndHour = document.querySelector("#end-hour");
     this._inputEndMinute = document.querySelector("#end-minute");
+
+    this._startPeriod = document.querySelector("#start-period");
+    this._endPeriod = document.querySelector("#end-period");
   }
 
   renderHourMinInput(is24Format) {
-    const startPeriod = document.querySelector("#start-period");
-    const endPeriod = document.querySelector("#end-period");
-
     if (!is24Format) {
-      [startPeriod, endPeriod].forEach((period) =>
+      [this._startPeriod, this._endPeriod].forEach((period) =>
         period.classList.remove("hidden"),
       );
       return Array.from({ length: 12 }, (_, i) => i);
     } else {
-      [startPeriod, endPeriod].forEach((period) =>
+      [this._startPeriod, this._endPeriod].forEach((period) =>
         period.classList.add("hidden"),
       );
       return Array.from({ length: 24 }, (_, i) => i);
@@ -52,7 +53,10 @@ class AddActivityViews extends FormView {
 
     const hoursLength = !is24Format ? 12 : 24;
 
-    const hours = Array.from({ length: hoursLength }, (_, i) => i);
+    const hours = Array.from({ length: hoursLength }, (_, i) =>
+      !is24Format ? i + 1 : i,
+    );
+
     const minutes = Array.from({ length: 60 }, (_, i) => i);
 
     const optionHour = document.querySelectorAll(".option-hour");
@@ -82,8 +86,8 @@ class AddActivityViews extends FormView {
   }
 
   _updateDuration(handlerTime) {
-    const inputStartTime = `${this._inputStartHour.value} : ${this._inputStartMinute.value}`;
-    const inputEndTime = `${this._inputEndHour.value} : ${this._inputEndMinute.value}`;
+    const inputStartTime = `${to24HourFormat(this._inputStartHour.value, this._startPeriod.value)} : ${this._inputStartMinute.value}`;
+    const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`;
 
     this._previewDuration.textContent = handlerTime(
       inputStartTime,
@@ -125,11 +129,15 @@ class AddActivityViews extends FormView {
       this._inputStartMinute,
       this._inputEndHour,
       this._inputEndMinute,
-    ].forEach((input) => {
-      input.addEventListener("change", () => {
-        this._updateDuration(handlerTime);
+      this._startPeriod,
+      this._endPeriod,
+    ]
+      .filter(Boolean)
+      .forEach((input) => {
+        input.addEventListener("change", () => {
+          this._updateDuration(handlerTime);
+        });
       });
-    });
 
     this._formInput.addEventListener("reset", () => {
       this._previewTitle.textContent = "Activity Title...";

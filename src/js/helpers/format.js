@@ -1,4 +1,5 @@
 import { dateSorting } from "../model/activityManager";
+import { getTimeFormatToggle } from "../model/settingsModel";
 
 export const _numbersOnly = (numbers) => {
   return numbers.replace(/\D/g, "");
@@ -62,4 +63,16 @@ export const formattedDuration = (duration) => {
 
   const formatted = `${String(getHour).padStart(2, "0")}h ${String(getMinutes).padStart(2, "0")}m`;
   return formatted;
+};
+
+export const to24HourFormat = (
+  hour,
+  period = null,
+  is24Format = getTimeFormatToggle(),
+) => {
+  const hourNumb = Number(hour);
+  if (is24Format || !period) return hourNumb;
+
+  const baseHour = hourNumb % 12;
+  return period === "PM" ? 12 + baseHour : baseHour;
 };

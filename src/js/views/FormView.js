@@ -1,4 +1,4 @@
-import { getIdActivity, getTimeNow } from "../helpers/format";
+import { getIdActivity, getTimeNow, to24HourFormat } from "../helpers/format";
 import * as activityManager from "../model/activityManager";
 import { succesMessage } from "../helpers/utils";
 
@@ -20,15 +20,17 @@ export default class FormView {
   _inputEndHour;
   _inputEndMinute;
 
+  _startPeriod;
+  _endPeriod;
+
   formData(handlerSaveData) {
     this._formInput.addEventListener("submit", (e) => {
       e.preventDefault();
 
       // formatted time value
-      const inputStartTime = `${this._inputStartHour.value}:${this._inputStartMinute.value}`;
-      const inputEndTime = `${this._inputEndHour.value}:${this._inputEndMinute.value}`;
+      const inputStartTime = `${to24HourFormat(this._inputStartHour.value, this._startPeriod.value)} : ${this._inputStartMinute.value}`;
+      const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`; // form Data submit
 
-      // form Data submit
       const formData = {
         id: getIdActivity(),
         title: this._inputTitle.value,
