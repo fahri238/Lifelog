@@ -32,7 +32,7 @@ const toAmPmFormat = (hour) => {
   if (getTimeFormatToggle()) return hourNumb;
 
   const pmHour = hourNumb % 12;
-  return hourNumb > 12 ? pmHour : hourNumb;
+  return hourNumb > 12 ? String(pmHour).padStart(2, "0") : String(hourNumb).padStart(2, "0");
 };
 
 // 24 format = 1:0 => 01:00, AM/PM format = 19:00 => 07:00
@@ -48,7 +48,7 @@ export const format2DigitHourMin = (hourAndMin) => {
 
   const isAm = Number(hour) < 12 ? "AM" : "PM";
   const format24 = `${hour}:${min}`;
-  const formatAmPM = `${toAmPmFormat(formatted[0])}:${formatted[1]} ${isAm}`;
+  const formatAmPM = `${toAmPmFormat(hour)}:${min} ${isAm}`;
 
   return getTimeFormatToggle() ? format24 : formatAmPM;
 };
