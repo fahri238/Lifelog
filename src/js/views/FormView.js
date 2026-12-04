@@ -16,11 +16,10 @@ export default class FormView {
 
   _inputStartHour;
   _inputStartMinute;
+  _startPeriod;
 
   _inputEndHour;
   _inputEndMinute;
-
-  _startPeriod;
   _endPeriod;
 
   formData(handlerSaveData) {
@@ -29,7 +28,7 @@ export default class FormView {
 
       // formatted time value
       const inputStartTime = `${to24HourFormat(this._inputStartHour.value, this._startPeriod.value)} : ${this._inputStartMinute.value}`;
-      const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`; // form Data submit
+      const inputEndTime = `${to24HourFormat(this._inputEndHour.value, this._endPeriod.value)} : ${this._inputEndMinute.value}`;
 
       const formData = {
         id: getIdActivity(),
