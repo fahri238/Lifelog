@@ -267,7 +267,7 @@ class ActivitiesViews extends FormView {
 
         showDeleteValidation(() => {
           activityEl.remove();
-          this._detailDefaultValue();
+          this.detailDefaultValue();
           handler(activityId);
           succesMessage("Activity has been deleted");
         });
@@ -275,7 +275,7 @@ class ActivitiesViews extends FormView {
     });
   }
 
-  _detailDefaultValue() {
+  detailDefaultValue() {
     this._detailContainer.dataset.id = "";
 
     this._detailCategory.textContent = "Category";
