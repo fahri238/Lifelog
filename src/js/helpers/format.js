@@ -1,4 +1,3 @@
-import { dateSorting } from "../model/activityManager";
 import { getTimeFormatToggle } from "../model/settingsModel";
 
 export const _numbersOnly = (numbers) => {
@@ -27,13 +26,31 @@ export const formatedHoursMinutes = (time) => {
   return hoursFormatted.format(hoursObject);
 };
 
-// 1:0 => 01:00
+// 19 => 7PM, 6 => 6AM
+const toAmPmFormat = (hour) => {
+  const hourNumb = Number(hour);
+  if (getTimeFormatToggle()) return hourNumb;
+
+  const pmHour = hourNumb % 12;
+  return hourNumb > 12 ? pmHour : hourNumb;
+};
+
+// 24 format = 1:0 => 01:00, AM/PM format = 19:00 => 07:00
 export const format2DigitHourMin = (hourAndMin) => {
   // 1:0
-  const formatted = hourAndMin.replaceAll(" ", "").split(":").map((el) => el.padStart(2, "0"));
+  const formatted = hourAndMin
+    .replaceAll(" ", "")
+    .split(":")
+    .map((el) => el.padStart(2, "0"));
 
-  // 01:00
-  return `${formatted[0]}:${formatted[1]}`;
+  // [01,00]
+  const [hour, min] = formatted.slice(0, 2);
+
+  const isAm = Number(hour) < 12 ? "AM" : "PM";
+  const format24 = `${hour}:${min}`;
+  const formatAmPM = `${toAmPmFormat(formatted[0])}:${formatted[1]} ${isAm}`;
+
+  return getTimeFormatToggle() ? format24 : formatAmPM;
 };
 
 export const getIdActivity = () => {
@@ -65,6 +82,7 @@ export const formattedDuration = (duration) => {
   return formatted;
 };
 
+// 5AM => 5, 5PM => 17
 export const to24HourFormat = (
   hour,
   period = null,
