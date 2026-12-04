@@ -30,19 +30,27 @@ class AddActivityViews extends FormView {
     this._inputEndMinute = document.querySelector("#end-minute");
 
     this._startPeriod = document.querySelector("#start-period");
+    this._startPeriodEdit = document.querySelector("#start-period-edit");
     this._endPeriod = document.querySelector("#end-period");
+    this._endPeriodEdit = document.querySelector("#end-period-edit");
   }
 
   renderHourMinInput(is24Format) {
     if (!is24Format) {
-      [this._startPeriod, this._endPeriod].forEach((period) =>
-        period.classList.remove("hidden"),
-      );
+      [
+        this._startPeriod,
+        this._endPeriod,
+        this._startPeriodEdit,
+        this._endPeriodEdit,
+      ].forEach((period) => period.classList.remove("hidden"));
       return Array.from({ length: 12 }, (_, i) => i);
     } else {
-      [this._startPeriod, this._endPeriod].forEach((period) =>
-        period.classList.add("hidden"),
-      );
+      [
+        this._startPeriod,
+        this._endPeriod,
+        this._startPeriodEdit,
+        this._endPeriodEdit,
+      ].forEach((period) => period.classList.add("hidden"));
       return Array.from({ length: 24 }, (_, i) => i);
     }
   }
