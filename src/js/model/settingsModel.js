@@ -2,6 +2,7 @@ import { getActivityData, state } from "./state";
 import {
   ACTIVITIES_KEY,
   CATEGORIES_KEY,
+  THEME_KEY,
   TIME_FORMAT_KEY,
   USER_PROFILE_KEY,
 } from "../config";
@@ -112,6 +113,27 @@ export const deleteCategoryModel = (category) => {
 };
 
 // APP PREFERENCES
+
+// Theme (Light / Dark Mode)
+export const initialTheme = () => {
+  const existingData = localStorage.getItem(THEME_KEY);
+
+  if (!existingData) {
+    localStorage.setItem(THEME_KEY, "false");
+  }
+};
+
+export const getThemeToggle = () => {
+  const isDarkMode = localStorage.getItem(THEME_KEY);
+
+  return JSON.parse(isDarkMode);
+};
+
+export const setTheme = (isDarkmode) => {
+  localStorage.setItem(THEME_KEY, JSON.stringify(isDarkmode));
+};
+
+// Time Format
 export const initialTimeFormat = () => {
   const existingData = localStorage.getItem(TIME_FORMAT_KEY);
 
