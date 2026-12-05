@@ -2014,3 +2014,182 @@ input:checked + .slider:before {
     display: none;
   }
 }
+
+/* ==========================================================================
+   DARK MODE OVERRIDES (HARDCODED ELEMENTS & BADGES)
+   ========================================================================== */
+
+
+
+   body.dark-mode .side-bar {
+  background-color: var(--color-neutral-2);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .dashboard-container {
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .header__search-bar {
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .header__search-bar::placeholder,
+body.dark-mode .activity-form input::placeholder,
+body.dark-mode .activity-form textarea::placeholder,
+body.dark-mode .setting-input::placeholder {
+  color: var(--color-neutral-3);
+  opacity: 0.75;
+}
+
+/* Badge kategori di mode gelap: latar gelap transparan + teks terang */
+body.dark-mode .badge--work {
+  background-color: rgba(123, 97, 255, 0.2);
+  color: #b8a8ff;
+}
+
+body.dark-mode .badge--study {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+body.dark-mode .badge--exercise {
+  background-color: rgba(0, 230, 118, 0.18);
+  color: #6ee7b7;
+}
+
+body.dark-mode .badge--social {
+  background-color: rgba(255, 107, 64, 0.2);
+  color: #ffab91;
+}
+
+body.dark-mode .badge--hobby {
+  background-color: rgba(236, 72, 153, 0.2);
+  color: #f9a8d4;
+}
+
+body.dark-mode .badge--unknown {
+  background-color: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+/* Tombol edit & delete di list row */
+body.dark-mode .btn-edit:hover {
+  background-color: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+body.dark-mode .btn-delete:hover {
+  background-color: rgba(255, 77, 79, 0.22);
+  color: #fca5a5;
+}
+
+/* Empty state & detail panel */
+body.dark-mode .list-empty-state {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border-subtle);
+}
+
+body.dark-mode .empty-icon {
+  color: #555e7d;
+}
+
+body.dark-mode .empty-title {
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .empty-subtitle {
+  color: var(--color-neutral-3);
+}
+
+body.dark-mode .detail-panel__meta-list,
+body.dark-mode .detail-panel__footer {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-border-subtle);
+}
+
+body.dark-mode .detail-panel__notes-content {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-soft);
+}
+
+body.dark-mode .btn-panel--secondary {
+  background-color: rgba(255, 107, 64, 0.16);
+  color: #ff8f70;
+}
+
+/* Form, inputs & buttons */
+body.dark-mode .overlay-blur {
+  background-color: rgba(5, 7, 13, 0.65);
+}
+
+body.dark-mode .activity-form input,
+body.dark-mode .activity-form select,
+body.dark-mode .activity-form textarea,
+body.dark-mode .time-field,
+body.dark-mode .setting-input {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-border-subtle);
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .activity-form select option {
+  background-color: var(--color-neutral-2);
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .btn-form--clear,
+body.dark-mode .btn-form--close {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-neutral-3);
+  border-color: var(--color-border-subtle);
+}
+
+body.dark-mode .btn-form--clear:hover,
+body.dark-mode .btn-form--close:hover {
+  background-color: var(--color-hover-slate);
+  color: var(--color-neutral-4);
+}
+
+/* Settings & danger buttons */
+body.dark-mode .danger-text,
+body.dark-mode .setting-card__title.danger-text i {
+  color: #ff6b6e;
+}
+
+body.dark-mode .btn-setting--action:hover {
+  background-color: rgba(123, 97, 255, 0.32);
+}
+
+body.dark-mode .btn-setting--danger {
+  background-color: rgba(255, 77, 79, 0.16);
+  color: #ff787b;
+}
+
+body.dark-mode .btn-setting--danger:hover {
+  background-color: rgba(255, 77, 79, 0.28);
+}
+
+/* Delete modal & toast notification */
+body.dark-mode .delete-modal-content,
+body.dark-mode .toast {
+  background-color: var(--color-neutral-2);
+  color: var(--color-neutral-4);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .delete-modal-title,
+body.dark-mode .toast-title {
+  color: var(--color-neutral-4);
+}
+
+body.dark-mode .delete-modal-text,
+body.dark-mode .toast-message {
+  color: var(--color-text-muted-dark);
+}
+
+body.dark-mode .toast-close:hover {
+  color: var(--color-neutral-4);
+}
