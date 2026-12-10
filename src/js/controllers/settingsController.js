@@ -115,6 +115,11 @@ const refreshHourFormat = () => {
   addActivityView.timeInput(getTimeFormatToggle());
 };
 
+// DATA MANAGEMENT
+const exportDataController = () => {
+  SettingView.exportDataView(getActivityData());
+};
+
 export const init = () => {
   initialValues();
   userSettingController();
@@ -123,4 +128,5 @@ export const init = () => {
   deleteCategoryController();
   timeFormatController();
   themeController();
+  exportDataController();
 };
