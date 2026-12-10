@@ -180,6 +180,36 @@ class SettingsView {
   }
 
   // APP PREFERENCES
+  // Theme (Light / Dark mode)
+  _themeToggle = document.querySelector("#theme-toggle");
+  _bodyEl = document.querySelector("body");
+
+  initialTheme(isDarkMode) {
+    if (isDarkMode) {
+      this._bodyEl.classList.add("dark-mode");
+      return;
+    }
+
+    this._bodyEl.classList.remove("dark-mode");
+    this._themeToggle.checked = isDarkMode;
+  }
+
+  setThemeToggle(handler) {
+    this._themeToggle.addEventListener("change", () => {
+      const isDarkMode = this._themeToggle.checked;
+
+      if (isDarkMode) {
+        this._bodyEl.classList.add("dark-mode");
+        handler(isDarkMode);
+        return;
+      }
+
+      this._bodyEl.classList.remove("dark-mode");
+      handler(isDarkMode);
+    });
+  }
+
+  // Time Format
   _timeFormatToggle = document.querySelector("#time-format-toggle");
 
   initialTimeFormatView(is24HourFormat) {

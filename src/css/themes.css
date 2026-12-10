@@ -1,0 +1,87 @@
+/* ==========================================================================
+   DARK MODE THEME VARIABLES
+   Aktifkan lewat JS: document.body.classList.toggle("dark-mode", isDark)
+   ========================================================================== */
+.side-bar,
+.card,
+.card-content,
+.toolbar,
+.list-row,
+.detail-panel,
+.detail-panel__header,
+.detail-panel__body,
+.detail-panel__meta-list,
+.detail-panel__notes-content,
+.detail-panel__footer,
+.form-panel,
+.side-card,
+.setting-card,
+.activity-form input,
+.activity-form select,
+.activity-form textarea,
+.time-field,
+.setting-input,
+.btn-icon,
+.btn-setting,
+.btn-form,
+.menu {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+
+  /* Skala netral gelap bertingkat (deep slate / indigo-charcoal) */
+  --color-neutral-1: #0f111a; /* Background utama aplikasi */
+  --color-neutral-2: #171a26; /* Card, sidebar, toolbar, detail panel, toast */
+  --color-neutral-3: #8e96b0; /* Teks sekunder, label, ikon non-aktif */
+  --color-neutral-4: #edf0f7; /* Teks utama & judul (off-white agar nyaman di mata) */
+
+  /* Permukaan & border tambahan */
+  --color-surface-subtle: #1d2130;
+  --color-surface-elevated: #202436;
+  --color-surface-muted: #141722;
+  --color-border-subtle: #2b3044;
+  --color-text-muted-dark: #a6aec7;
+  --color-text-soft: #c5cde0;
+  --color-hover-slate: #282e42;
+
+  /* Brand & accent colors (dipertahankan agar identitas visual tetap konsisten) */
+  --color-primary: #7b61ff;
+  --color-secondary: #ff6b40;
+  --color-tertiary: #ffcc4d;
+  --color-quaternary: #00e676;
+
+  /* Di dark mode, varian *-darker dibuat sedikit lebih terang agar kontras teks/border terbaca */
+  --color-primary-darker: #a792ff;
+  --color-secondary-darker: #ff8f70;
+  --color-tertiary-darker: #ffd978;
+  --color-quaternary-darker: #4dffaa;
+
+  /* Opacity disesuaikan agar tidak terlalu pekat di atas latar gelap */
+  --color-primary-opacity: rgba(123, 97, 255, 0.22);
+  --color-secondary-opacity: rgba(255, 107, 64, 0.22);
+  --color-tertiary-opacity: rgba(255, 204, 77, 0.2);
+  --color-quaternary-opacity: rgba(0, 230, 118, 0.18);
+
+  --color-danger: #ff5c60;
+  --color-danger-opacity: rgba(255, 77, 79, 0.2);
+  --color-danger-darker: #ff8588;
+
+  --gradient-primary: linear-gradient(135deg, #6c4eff 0%, #8e75ff 100%);
+  --gradient-secondary: linear-gradient(135deg, #ff6b40 0%, #ff8f70 100%);
+
+  /* Font weight : */
+  --font-weight-default: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+
+  /* border radius */
+  --border-radius-default: 9px;
+  --border-radius-medium: 11px;
+}

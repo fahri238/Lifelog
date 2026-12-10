@@ -15,10 +15,18 @@
   --color-neutral-3: #8a8a8a;
   --color-neutral-4: #4b4b4b;
 
+  --color-surface-subtle: #f8f9fa;
+  --color-surface-elevated: #fdfdfd;
+  --color-surface-muted: #fafafa;
+  --color-border-subtle: #e0e0e0;
+  --color-text-muted-dark: #666666;
+  --color-text-soft: #555555;
+  --color-hover-slate: #e2e8f0;
+
   --color-primary: #7b61ff; /* Purple */
   --color-secondary: #ff6b40; /* Orange */
   --color-tertiary: #ffcc4d; /* Yellow */
-  --color-quaternary: #00e676; /* Greem */
+  --color-quaternary: #00e676; /* Green */
 
   --color-primary-darker: #5a3fe6;
   --color-secondary-darker: #e65026;
@@ -55,6 +63,10 @@ html {
 body {
   font-family: "Inter", sans-serif;
   background-color: var(--color-neutral-1);
+  color: var(--color-neutral-4);
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Utilities */

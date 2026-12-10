@@ -3,10 +3,13 @@ import { getNewestActivity } from "../model/dashboardModel";
 import {
   deleteCategoryModel,
   editCategoryModel,
+  getThemeToggle,
   getTimeFormatToggle,
   getUserProfile,
   initialCategoryModel,
+  initialTheme,
   initialTimeFormat,
+  setTheme,
   setTimeFormatInput,
   userProfileModel,
 } from "../model/settingsModel";
@@ -20,6 +23,7 @@ import SettingView from "../views/SettingView";
 
 const initialValues = () => {
   initialCategoryModel();
+  initialTheme();
   initialTimeFormat();
   refreshHourFormat();
 };
@@ -84,6 +88,16 @@ const deleteCategoryController = () => {
 };
 
 // APP PREFERENCES
+// Theme (Light / Dark Mode)
+const themeController = () => {
+  SettingView.initialTheme(getThemeToggle());
+
+  SettingView.setThemeToggle((isDarkMode) => {
+    setTheme(isDarkMode);
+  });
+};
+
+// Time Format
 const timeFormatController = () => {
   SettingView.initialTimeFormatView(getTimeFormatToggle());
 
@@ -108,4 +122,5 @@ export const init = () => {
   editCategoryController();
   deleteCategoryController();
   timeFormatController();
+  themeController();
 };

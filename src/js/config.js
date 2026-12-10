@@ -3,6 +3,8 @@ export const ACTIVITIES_KEY = "activity_data";
 export const CATEGORIES_KEY = "categories";
 export const USER_PROFILE_KEY = "user-profile";
 
+// APP PREFERENCE
+export const THEME_KEY = "dark-mode";
 // true : 24 Hours, false : 12 AM/PM
 export const TIME_FORMAT_KEY = "twenty-four-format";
 
