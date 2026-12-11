@@ -246,13 +246,18 @@ class SettingsView {
         })
         .join(" ");
 
-      const iframe = document.createElement("iframe");
-      iframe.style.display = "none";
-      document.body.appendChild(iframe);
+      this._printMarkup(rowsHtml);
+    });
+  }
 
-      const doc = iframe.contentWindow.document;
-      doc.open();
-      doc.write(`
+  _printMarkup(rowsHtml) {
+    const iframe = document.createElement("iframe");
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(`
          <!DOCTYPE html>
     <html>
       <head>
@@ -286,15 +291,13 @@ class SettingsView {
       </body>
     </html>
     `);
-      doc.close();
+    doc.close();
 
-      iframe.contentWindow.focus();
-      iframe.contentWindow.print();
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-      }, 1000);
-      console.log(rowsHtml);
-    });
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+    setTimeout(() => {
+      document.body.removeChild(iframe);
+    }, 1000);
   }
 }
 
