@@ -182,6 +182,7 @@
 }
 .category-name {
   text-transform: uppercase;
+  text-decoration: underline;
 }
 .card-btn--detail {
   -webkit-text-stroke: 0.6px;
@@ -255,10 +256,6 @@
   color: var(--color-secondary);
   align-self: center;
   font-weight: var(--font-weight-semi-bold);
-}
-
-.card:nth-child(4) .card__description span {
-  text-decoration: underline;
 }
 
 /* --- CARD CONTENT BOXES --- */
