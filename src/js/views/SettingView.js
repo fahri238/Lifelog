@@ -146,8 +146,6 @@ class SettingsView {
       const formattedCategory = selectedCategory.textContent.trim();
 
       showDeleteValidation(() => {
-        selectedCategory.remove();
-
         selectedCategory.textContent;
 
         handleDelete(formattedCategory);
@@ -178,6 +176,10 @@ class SettingsView {
       `;
 
     this._categoryListContainer.insertAdjacentHTML("afterbegin", markupList);
+  }
+
+  removeCategory() {
+    this._categoryListContainer.replaceChildren();
   }
 
   // APP PREFERENCES

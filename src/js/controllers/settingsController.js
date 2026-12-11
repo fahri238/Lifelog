@@ -60,6 +60,10 @@ const refreshCategories = () => {
     activitiesView.renderActivityList(activity);
   });
   activitiesView.categories(getActivityData());
+
+  // Setting Menu
+  SettingView.removeCategory();
+  getCategories().forEach((category) => SettingView.renderCategory(category));
 };
 
 const addCategoryController = () => {
@@ -111,7 +115,6 @@ const timeFormatController = () => {
 };
 
 const refreshHourFormat = () => {
-  // console.log(getTimeFormatToggle())
   addActivityView.renderHourMinInput(getTimeFormatToggle());
   addActivityView.timeInput(getTimeFormatToggle());
 };
@@ -128,6 +131,8 @@ const deleteDataController = () => {
   SettingView.deleteDataView(() => {
     deleteDataModel();
     initialCategoryModel();
+
+    refreshCategories();
   });
 };
 
