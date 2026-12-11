@@ -13,7 +13,7 @@ export const initialActivityData = [
   {
     id: 1795260532131,
     title: "ets",
-    category: "unknown",
+    category: "social",
     date: "2026-11-21",
     startTime: "19:28",
     endTime: "20:28",
@@ -24,7 +24,7 @@ export const initialActivityData = [
   {
     id: 1795262849408,
     title: "testing",
-    category: "unknown",
+    category: "exercise",
     date: "2026-11-21",
     startTime: "20:07",
     endTime: "22:07",
