@@ -151,3 +151,9 @@ export const getTimeFormatToggle = () => {
 export const setTimeFormatInput = (is24HourFormat) => {
   localStorage.setItem(TIME_FORMAT_KEY, JSON.stringify(is24HourFormat));
 };
+
+// DATA MANAGEMENT
+export const deleteDataModel = () => {
+  localStorage.removeItem(ACTIVITIES_KEY);
+  localStorage.removeItem(CATEGORIES_KEY);
+};

@@ -2,6 +2,7 @@ import { topCategoryModel } from "../model/dashboardModel";
 import { getNewestActivity } from "../model/dashboardModel";
 import {
   deleteCategoryModel,
+  deleteDataModel,
   editCategoryModel,
   getThemeToggle,
   getTimeFormatToggle,
@@ -124,7 +125,10 @@ const exportDataController = () => {
 
 // Delete Data (Activities & Category)
 const deleteDataController = () => {
-  SettingView.deleteDataView();
+  SettingView.deleteDataView(() => {
+    deleteDataModel();
+    initialCategoryModel();
+  });
 };
 
 export const init = () => {

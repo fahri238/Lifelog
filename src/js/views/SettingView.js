@@ -223,9 +223,8 @@ class SettingsView {
     });
   }
 
-
   // DATA MANAGEMENT
-  
+
   // Export Data
   exportDataView(items) {
     const exportBtn = document.querySelector("#export-data-btn");
@@ -305,12 +304,13 @@ class SettingsView {
   // Delete Data
   deleteDataView(handler) {
     const deleteBtn = document.querySelector("#delete-data-btn");
-    
+
     deleteBtn.addEventListener("click", () => {
       showDeleteValidation(() => {
-        console.log("test")
-      }, "all of your Data")
-    })
+        handler();
+        succesMessage("All of your data has been deleted.");
+      }, "all of your Data");
+    });
   }
 }
 
