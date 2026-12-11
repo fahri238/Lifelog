@@ -6,6 +6,7 @@ import { countDuration, getTodayRange } from "./activityManager";
 
 // DASHBOARD
 export const getNewestActivity = (activitiesData) => {
+  if (!getActivityData()) return;
   const lastActivity = activitiesData.at(-1);
   return lastActivity;
 };

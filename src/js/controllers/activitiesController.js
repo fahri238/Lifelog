@@ -28,7 +28,6 @@ const editActivityController = () => {
 };
 
 const deleteActivityController = () => {
-  const activityData = state.activities;
   const { currentCount, stateDailyGoal } = processdailyCounter();
   addActivityView.renderDailyGoal(currentCount, stateDailyGoal);
 
@@ -36,7 +35,7 @@ const deleteActivityController = () => {
     deleteDataForm(selectedActivity);
 
     const updateData = processdailyCounter();
-    const updateGoalState = addActivityView.renderDailyGoal(
+    addActivityView.renderDailyGoal(
       updateData.currentCount,
       updateData.stateDailyGoal,
     );
