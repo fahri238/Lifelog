@@ -5,6 +5,7 @@ import * as activitiesController from "./js/controllers/activitiesController";
 import * as sortingController from "./js/controllers/sortingController";
 import * as dashboardController from "./js/controllers/dashboardController";
 import * as settingController from "./js/controllers/settingsController";
+import * as searchController  from "./js/controllers/searchController";
 
 document.addEventListener("DOMContentLoaded", () => {
   // SIDEBAR
@@ -24,4 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // sorting
   sortingController.sortingDefaultController();
+
+  // search
+  searchController.handlerSearchController();
 });

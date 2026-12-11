@@ -29,9 +29,9 @@
       </div>
       <ul class="menus">
         <li>
-          <a href="#dashboard" class="menu">
-            <i class="bi-grid-1x2 bi menu__icon"></i>
-            <!-- <i class="bi-grid-1x2-fill bi menu__icon menu__icon--active"></i> -->
+          <a href="#dashboard" class="menu menu__focus">
+            <!-- <i class="bi-grid-1x2 bi menu__icon"></i> -->
+            <i class="bi-grid-1x2-fill bi menu__icon menu__icon--active"></i>
             Dashboard</a
           >
         </li>
@@ -43,8 +43,8 @@
           >
         </li>
         <li>
-          <a href="#add-activity" class="menu menu__focus">
-            <i class="bi-clipboard-plus-fill bi menu__icon"></i>
+          <a href="#add-activity" class="menu">
+            <i class="bi-clipboard-plus bi menu__icon"></i>
             <!-- <i class="bi bi-clipboard-plus-fill menu__icon"></i> -->
             Add Activity</a
           >
@@ -67,7 +67,7 @@
     </aside>
 
     <!-- content -->
-    <section id="dashboard" class="section-dashboard section-container hidden">
+    <section id="dashboard" class="section-dashboard section-container">
       <div class="section__header">
         <h2 class="title">Dashboard</h2>
 
@@ -76,12 +76,13 @@
             class="header__search-bar"
             type="search"
             name="q"
-            placeholder="Cari Activity..."
+            placeholder="Search Activity..."
             required
           />
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
           </button>
+          <!-- <div style="height: 40px; background-color: red;"></div> -->
         </form>
       </div>
       <div class="dashboard-container">
@@ -129,7 +130,7 @@
               <i class="bi bi-arrow-up-right card-btn--detail"></i>
             </div>
             <p class="card__description">
-              No top<span class="category-name"> Category </span> <br>yet
+              No top<span class="category-name"> Category </span> <br />yet
             </p>
             <p class="card-footer">
               Total: <span class="total-category">-</span>
@@ -259,7 +260,7 @@
             class="header__search-bar"
             type="search"
             name="q"
-            placeholder="Cari Activity..."
+            placeholder="Search Activity..."
             required
           />
           <button type="submit" class="header__search-btn">
@@ -364,7 +365,10 @@
       </div>
     </section>
 
-    <section id="add-activity" class="section-add-activity section-container">
+    <section
+      id="add-activity"
+      class="section-add-activity section-container hidden"
+    >
       <div class="section__header">
         <h2 class="title">Add Your New Activity</h2>
       </div>
