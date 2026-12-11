@@ -223,12 +223,14 @@ class SettingsView {
     });
   }
 
+
   // DATA MANAGEMENT
+  
+  // Export Data
   exportDataView(items) {
     const exportBtn = document.querySelector("#export-data-btn");
 
-    console.log(items);
-    exportBtn.addEventListener("click", (e) => {
+    exportBtn.addEventListener("click", () => {
       const rowsHtml = items
         .map((item, index) => {
           return `
@@ -298,6 +300,17 @@ class SettingsView {
     setTimeout(() => {
       document.body.removeChild(iframe);
     }, 1000);
+  }
+
+  // Delete Data
+  deleteDataView(handler) {
+    const deleteBtn = document.querySelector("#delete-data-btn");
+    
+    deleteBtn.addEventListener("click", () => {
+      showDeleteValidation(() => {
+        console.log("test")
+      }, "all of your Data")
+    })
   }
 }
 

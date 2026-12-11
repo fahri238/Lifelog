@@ -116,8 +116,15 @@ const refreshHourFormat = () => {
 };
 
 // DATA MANAGEMENT
+
+// Export Data (Activities)
 const exportDataController = () => {
   SettingView.exportDataView(getActivityData());
+};
+
+// Delete Data (Activities & Category)
+const deleteDataController = () => {
+  SettingView.deleteDataView();
 };
 
 export const init = () => {
@@ -129,4 +136,5 @@ export const init = () => {
   timeFormatController();
   themeController();
   exportDataController();
+  deleteDataController();
 };
