@@ -154,8 +154,6 @@ export const setTimeFormatInput = (is24HourFormat) => {
 };
 
 // DATA MANAGEMENT
-localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(initialActivityData));
-
 export const deleteDataModel = () => {
   localStorage.setItem(ACTIVITIES_KEY, JSON.stringify([]));
   state.activities = [];

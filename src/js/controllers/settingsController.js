@@ -147,6 +147,7 @@ const refreshActivities = () => {
     updateData.currentCount,
     updateData.stateDailyGoal,
   );
+  DashboardView.renderDefaultDashboard();
 };
 
 export const init = () => {
