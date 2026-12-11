@@ -29,16 +29,37 @@ class DashboardViews {
   _newestDuration = document.querySelectorAll(".newest__detail")[1];
   _cardFooter = document.querySelector(".card-footer");
 
+  // total activity this week
+  _activitiesThisWeekTotal = document.querySelectorAll(".card__description")[1];
+  _activitiesLastWeekTotal = document.querySelector(".total-last-week");
+  _countStatusTotal = document.querySelector(".count-status");
+  _totalActivityWeekContainer = document.querySelectorAll(".card")[1];
+
   // top category
   _topCategoryContainer = document.querySelectorAll(".card")[3];
   _categoryName = document.querySelector(".category-name");
   _totalCategory = document.querySelector(".total-category");
+  _topCategoryDescription = document.querySelectorAll(".card__description")[3];
+
+  // weekly activities chart
+  _weeklyBars = document.querySelectorAll(".bar");
 
   // producty time today
   _productyTimeCardContainer = document.querySelectorAll(".card")[2];
+  _cardDescription = document.querySelectorAll(".card__description")[2];
 
   // summaries contents
   _summTotalActivities = document.querySelector(".summary__total-activities");
+
+  // donut chart
+  _donutChart = document.querySelector(".summary__donut-chart");
+
+  // bar chart summaries weeks
+  _thisWeekBar = document.querySelectorAll(".chart-progress")[0];
+  _thisWeekTotal = document.querySelectorAll(".label-total")[0];
+
+  _lastWeekBar = document.querySelectorAll(".chart-progress")[1];
+  _lastWeekTotal = document.querySelectorAll(".label-total")[1];
 
   // HANDLE LIST OF ACTIVITY
   renderActivityList(activities) {
@@ -117,8 +138,9 @@ class DashboardViews {
 
   // HANDLE TOP CATEGORY
   topCategoryViews(nameCategory, totalCategory, handler) {
-    this._categoryName.textContent = nameCategory;
     this._totalCategory.textContent = totalCategory;
+    this._categoryName.textContent = nameCategory;
+    this._topCategoryDescription.innerHTML = `Goes to <span class="category-name"> ${nameCategory} </span>`;
 
     this._topCategoryContainer.addEventListener("click", (e) => {
       const test = [...this._btnCategory].find(
@@ -138,8 +160,7 @@ class DashboardViews {
 
   // HANDLE PRODUCTIVE TIME TODAY
   productyTime(handler) {
-    const cardDescription = document.querySelectorAll(".card__description")[2];
-    cardDescription.textContent = handler();
+    this._cardDescription.textContent = handler();
 
     this._productyTimeCardContainer.addEventListener("click", () => {
       this._moveToActivitiesMenu();
@@ -152,46 +173,37 @@ class DashboardViews {
     totalActivityThisWeek,
     totalActivityLastWeek,
   ) {
-    const activitiesThisWeekTotal =
-      document.querySelectorAll(".card__description")[1];
-    const activitiesLastWeekTotal = document.querySelector(".total-last-week");
-    const countStatusTotal = document.querySelector(".count-status");
-    const totalActivityWeekContainer = document.querySelectorAll(".card")[1];
+    this._activitiesThisWeekTotal.textContent = totalActivityThisWeek();
+    this._activitiesLastWeekTotal.textContent = totalActivityLastWeek();
+    this._countStatusTotal.textContent = statusActivityThisWeek();
 
-    activitiesThisWeekTotal.textContent = totalActivityThisWeek();
-    activitiesLastWeekTotal.textContent = totalActivityLastWeek();
-    countStatusTotal.textContent = statusActivityThisWeek();
-
-    totalActivityWeekContainer.addEventListener("click", () =>
+    this._totalActivityWeekContainer.addEventListener("click", () =>
       this._moveToActivitiesMenu(),
     );
   }
 
   weeklyActivityChart(activitiesDay, index, maximum) {
-    const bars = document.querySelectorAll(".bar");
-
     const minimumBarHeigth = 0.5;
     const activitiesDayFormat =
       ((!activitiesDay ? minimumBarHeigth : activitiesDay) / maximum) * 100;
 
-    return (bars[index].style.height = `${activitiesDayFormat}%`);
+    return (this._weeklyBars[index].style.height = `${activitiesDayFormat}%`);
   }
 
   displayamount(actvitiesDay, index) {
-    const bars = document.querySelectorAll(".bar");
     const toolTip = document.getElementById("tooltip");
 
-    bars[index].addEventListener("mouseenter", (e) => {
+    this._weeklyBars[index].addEventListener("mouseenter", (e) => {
       toolTip.textContent = actvitiesDay;
       toolTip.classList.remove("hidden");
     });
 
-    bars[index].addEventListener("mousemove", (e) => {
+    this._weeklyBars[index].addEventListener("mousemove", (e) => {
       toolTip.style.left = e.pageX + 6 + "px";
       toolTip.style.top = e.pageY + -10 + "px";
     });
 
-    bars[index].addEventListener("mouseleave", (e) => {
+    this._weeklyBars[index].addEventListener("mouseleave", (e) => {
       toolTip.classList.add("hidden");
     });
   }
@@ -203,25 +215,27 @@ class DashboardViews {
 
   // activities differences (week)
   activitiesDifferencesView(data) {
-    const donutChart = document.querySelector(".summary__donut-chart");
     const tooltipTotals = document.getElementById("tooltip-donut-chart");
     const totalThisWeek = document.getElementById("this-week-donut");
     const totalLastWeek = document.getElementById("last-week-donut");
 
-    donutChart.style.setProperty("--persen", `${data.thisActivityPersen}`);
+    this._donutChart.style.setProperty(
+      "--persen",
+      `${data.thisActivityPersen}`,
+    );
 
-    donutChart.addEventListener("mouseenter", (e) => {
+    this._donutChart.addEventListener("mouseenter", (e) => {
       totalThisWeek.textContent = `this week: ${data.totalThisWeek}`;
       totalLastWeek.textContent = `last week: ${data.totalLastWeek}`;
       tooltipTotals.classList.remove("hidden");
     });
 
-    donutChart.addEventListener("mousemove", (e) => {
+    this._donutChart.addEventListener("mousemove", (e) => {
       tooltipTotals.style.left = e.pageX + 5 + "px";
       tooltipTotals.style.top = e.pageY + -25 + "px";
     });
 
-    donutChart.addEventListener("mouseleave", (e) => {
+    this._donutChart.addEventListener("mouseleave", (e) => {
       tooltipTotals.classList.add("hidden");
     });
   }
@@ -230,21 +244,15 @@ class DashboardViews {
   thisVsLastActivityView(data) {
     const weeksBarContainer = document.querySelectorAll(".summary__bar-week");
 
-    const thisWeekBar = document.querySelectorAll(".chart-progress")[0];
-    const thisWeekTotal = document.querySelectorAll(".label-total")[0];
-
-    const lastWeekBar = document.querySelectorAll(".chart-progress")[1];
-    const lastWeekTotal = document.querySelectorAll(".label-total")[1];
-
     weeksBarContainer.forEach((container) => {
       container.style.width = data.totalTwoWeeks;
     });
 
-    thisWeekBar.style.width = data.thisWeekPersen;
-    thisWeekTotal.textContent = data.thisWeekTotal;
+    this._thisWeekBar.style.width = data.thisWeekPersen;
+    this._thisWeekTotal.textContent = data.thisWeekTotal;
 
-    lastWeekBar.style.width = data.lastWeekPersen;
-    lastWeekTotal.textContent = data.lastWeekTotal;
+    this._lastWeekBar.style.width = data.lastWeekPersen;
+    this._lastWeekTotal.textContent = data.lastWeekTotal;
   }
 
   // move to activities menu
@@ -284,6 +292,52 @@ class DashboardViews {
     // change the temperature and the condition description
     weatherTemp.textContent = `${temp}°`;
     weatherToday.textContent = condition;
+  }
+
+  // DEFAULT VALUE
+  renderDefaultDashboard() {
+    // list of activities
+    this._activityListContainer.replaceChildren();
+
+    // newest activity
+    this._newestTitle.textContent = "Your Activity";
+    this._newestCategory.textContent = "Category: -";
+    this._newestDuration.textContent = "Duration: 00h 00m";
+    this._cardFooter.textContent = "Month 00, Year, 00:00";
+
+    // total activity this week
+    this._activitiesThisWeekTotal.textContent = "00";
+    console.log(this._activitiesThisWeekTotal)
+    this._activitiesLastWeekTotal.textContent = "00";
+    const countStatusContainer = document.querySelector(".card__total-calc");
+    countStatusContainer.innerHTML = `<span class="count-status">No</span> <br />Activity <br />Yet`;
+
+    // producty time today
+    this._cardDescription.textContent = "00h 00m";
+
+    // top category
+    this._categoryName.textContent;
+    this._topCategoryDescription.innerHTML = `No top<span class="category-name"> Category </span> <br>yet`;
+    const categoryName = document.querySelector(".category-name");
+    categoryName.style.textTransform = "lowercase";
+    this._totalCategory.textContent = "-";
+
+    // weekly activities chart
+    this._weeklyBars.forEach((bar) => (bar.style.height = "10%"));
+
+    // total activities (all) summaries
+    this._summTotalActivities.textContent = "0";
+
+    // donut chart
+    this._summTotalActivities.textContent = "0";
+    this._donutChart.style.setProperty("--persen", "0%");
+
+    // bar chart summaries weeks
+    this._thisWeekBar.style.width = "0%";
+    this._thisWeekTotal.textContent = "0";
+
+    this._lastWeekBar.style.width = "0%";
+    this._lastWeekTotal.textContent = "0";
   }
 }
 

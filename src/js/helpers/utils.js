@@ -15,7 +15,6 @@ export const showDeleteValidation = (handler, typeItem = "activity") => {
   const typeItemHeading = document.querySelectorAll(".type-item")[0];
   const typeItemBody = document.querySelectorAll(".type-item")[1];
 
-  typeItemBody.textContent = typeItem;
   typeItemHeading.textContent = uppercaseAtFirst(typeItem);
 
   const newConfirmBtn = confirmBtn.cloneNode(true);

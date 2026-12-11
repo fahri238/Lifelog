@@ -16,6 +16,11 @@ import {
 } from "../model/dashboardModel";
 const activityData = state.activities;
 
+const defaultDashboardController = () => {
+  dashboardView.renderDefaultDashboard();
+};
+
+// list of activities
 const listOfActivityController = () => {
   dashboardView.renderActivityList(defaultSorting(activityData));
 };
@@ -169,6 +174,11 @@ const weatherStatusController = async () => {
 };
 
 export const init = () => {
+  if (!getActivityData()) {
+    defaultDashboardController();
+    return;
+  }
+
   // list of activities
   listOfActivityController();
   sortingActivityList();

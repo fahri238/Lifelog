@@ -7,6 +7,7 @@ import {
   USER_PROFILE_KEY,
 } from "../config";
 import { getCategories } from "./state";
+import { initialActivityData } from "../../data/sample";
 
 // Base Category (Default)
 const defaultCategory = [
@@ -150,4 +151,11 @@ export const getTimeFormatToggle = () => {
 
 export const setTimeFormatInput = (is24HourFormat) => {
   localStorage.setItem(TIME_FORMAT_KEY, JSON.stringify(is24HourFormat));
+};
+
+// DATA MANAGEMENT
+export const deleteDataModel = () => {
+  localStorage.setItem(ACTIVITIES_KEY, JSON.stringify([]));
+  state.activities = [];
+  localStorage.removeItem(CATEGORIES_KEY);
 };

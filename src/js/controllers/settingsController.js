@@ -1,7 +1,9 @@
+import { processdailyCounter } from "../model/activityManager";
 import { topCategoryModel } from "../model/dashboardModel";
 import { getNewestActivity } from "../model/dashboardModel";
 import {
   deleteCategoryModel,
+  deleteDataModel,
   editCategoryModel,
   getThemeToggle,
   getTimeFormatToggle,
@@ -14,7 +16,7 @@ import {
   userProfileModel,
 } from "../model/settingsModel";
 import { addCategoryModel } from "../model/settingsModel";
-import { getActivityData, getCategories } from "../model/state";
+import { getActivityData, getCategories, state } from "../model/state";
 import activitiesView from "../views/activitiesView";
 import addActivityView from "../views/addActivityView";
 import { renderSelectInputCategory } from "../views/components/selectInputCategory";
@@ -41,24 +43,31 @@ const userSettingController = () => {
 // MANAGE CATEGORIES
 // refresh render categories inside multiple menus (setting, activities, addactivities & dashboard)
 const refreshCategories = () => {
+  const activityData = getActivityData() ? getActivityData() : [];
   const categories = getCategories().map((item) => item.category);
-  const lastActivityCategory = getNewestActivity(getActivityData()).category;
-  const { categoryName, _ } = topCategoryModel();
 
   // Activities & Add Activities Menu
   renderSelectInputCategory(categories);
   activitiesView.renderCategoryTab([...categories].reverse());
 
   // Dashboard Menu
-  DashboardView.renderCategoryNewest(lastActivityCategory);
-  DashboardView.renderTopCategory(categoryName);
+  if (getActivityData()) {
+    const lastActivityCategory = getNewestActivity(getActivityData()).category;
+    const { categoryName, _ } = topCategoryModel();
+    DashboardView.renderCategoryNewest(lastActivityCategory);
+    DashboardView.renderTopCategory(categoryName);
+  }
 
   // Activities Menu
   activitiesView.removeActivityList();
-  getActivityData().forEach((activity) => {
+  activityData.forEach((activity) => {
     activitiesView.renderActivityList(activity);
   });
-  activitiesView.categories(getActivityData());
+  activitiesView.categories(activityData);
+
+  // Setting Menu
+  SettingView.removeCategory();
+  getCategories().forEach((category) => SettingView.renderCategory(category));
 };
 
 const addCategoryController = () => {
@@ -110,9 +119,35 @@ const timeFormatController = () => {
 };
 
 const refreshHourFormat = () => {
-  // console.log(getTimeFormatToggle())
   addActivityView.renderHourMinInput(getTimeFormatToggle());
   addActivityView.timeInput(getTimeFormatToggle());
+};
+
+// DATA MANAGEMENT
+
+// Export Data (Activities)
+const exportDataController = () => {
+  SettingView.exportDataView(getActivityData());
+};
+
+// Delete Data (Activities & Category)
+const deleteDataController = () => {
+  SettingView.deleteDataView(() => {
+    deleteDataModel();
+    initialCategoryModel();
+
+    refreshCategories();
+    refreshActivities();
+  });
+};
+
+const refreshActivities = () => {
+  const updateData = processdailyCounter();
+  addActivityView.renderDailyGoal(
+    updateData.currentCount,
+    updateData.stateDailyGoal,
+  );
+  DashboardView.renderDefaultDashboard();
 };
 
 export const init = () => {
@@ -123,4 +158,6 @@ export const init = () => {
   deleteCategoryController();
   timeFormatController();
   themeController();
+  exportDataController();
+  deleteDataController();
 };
