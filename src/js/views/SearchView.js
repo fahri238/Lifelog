@@ -1,24 +1,39 @@
 class SearchView {
   searchHandler(activities) {
     const searchEl = document.querySelectorAll(".header__search-bar")[0];
+    const suggestionOutput = document.querySelector(
+      ".header__output-suggestion",
+    );
 
     // searchEl.forEach((el) => console.log(el));
     searchEl.addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase();
-      const suggestionOutput = document.querySelector(
-        ".header__output-suggestion",
-      );
 
       const output = activities.filter((activity) =>
         activity.title.toLowerCase().includes(keyword),
       );
 
       suggestionOutput.classList.remove("hidden");
-      
+
+      searchEl.style.borderRadius =
+        "var(--border-radius-default) var(--border-radius-default) 0 0";
+
       suggestionOutput.replaceChildren();
-      output.forEach(activity => {
-        suggestionOutput.insertAdjacentHTML("afterbegin", this.itemMarkup(activity));
+      output.forEach((activity) => {
+        suggestionOutput.insertAdjacentHTML(
+          "afterbegin",
+          this.itemMarkup(activity),
+        );
       });
+    });
+
+    document.addEventListener("click", (e) => {
+      const selectedEl = Boolean(e.target.closest(".header__search-bar"));
+
+      if (!selectedEl) {
+        suggestionOutput.classList.add("hidden");
+        searchEl.style.borderRadius = "var(--border-radius-default)";
+      }
     });
   }
 
