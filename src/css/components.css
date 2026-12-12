@@ -117,7 +117,7 @@
 }
 
 .header__search-bar {
-  width: 380px;
+  width: 100%;
   background-color: var(--color-primary-opacity);
   margin-right: 5px;
 }
@@ -133,6 +133,55 @@
 
 .header__search-btn:hover {
   cursor: pointer;
+}
+
+.header__search-container {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  max-width: 380px;
+  width: 100%;
+}
+
+.header__search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.header__output-suggestion {
+  position: absolute;
+  width: 100%;
+  background-color: #c9c2eb;
+  z-index: 100;
+  top: 100%;
+  border-radius: var(--border-radius-default);
+  height: 172px;
+  overflow: auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestion-item {
+  position: relative;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #1f1b2e;
+  transition: background-color 0.15s ease;
+  font-size: 1.2rem;
+}
+
+.suggestion-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background-color: rgba(31, 27, 46, 0.12); /* Ungu gelap transparan 12% */
+}
+.suggestion-item:hover {
+  background-color: #bab0e6; 
 }
 
 /* --- CARDS GENERAL --- */

@@ -72,17 +72,37 @@
         <h2 class="title">Dashboard</h2>
 
         <form action="/search" method="GET" class="header__search-container">
-          <input
-            class="header__search-bar"
-            type="search"
-            name="q"
-            placeholder="Search Activity..."
-            required
-          />
+          <div class="header__search-wrapper">
+            <input
+              class="header__search-bar"
+              type="search"
+              name="q"
+              placeholder="Search Activity..."
+              required
+            />
+
+            <ul class="header__output-suggestion">
+              <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li>
+              <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Ilmi</span>
+              </li>
+              <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li>
+              <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Ilmi</span>
+              </li>
+              <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li>
+            </ul>
+
+          </div>
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
           </button>
-          <!-- <div style="height: 40px; background-color: red;"></div> -->
         </form>
       </div>
       <div class="dashboard-container">
