@@ -155,7 +155,7 @@
   z-index: 100;
   top: 100%;
   border-radius: var(--border-radius-default);
-  height: 172px;
+  max-height: 172px;
   overflow: auto;
 
   display: flex;
@@ -166,9 +166,10 @@
   position: relative;
   padding: 10px 14px;
   cursor: pointer;
-  color: #1f1b2e;
+  color: var(--color-neutral-4);
   transition: background-color 0.15s ease;
   font-size: 1.2rem;
+  font-weight: var(--font-weight-default);
 }
 
 .suggestion-item:not(:last-child)::after {
