@@ -16,14 +16,18 @@ const resetActivtiesMenu = () => {
 const handlerSearchController = () => {
   SearchView.searchHandler(getActivityData(), (output) => {
     sidebarView.moveToActivitiesMenu();
-    console.log(output);
     resetActivtiesMenu();
 
     activitiesView.removeActivityList();
-    output.forEach((activity) => activitiesView.renderActivityList(activity));
     if (output.length === 0) {
       activitiesView.renderEmptyActivities();
+      return;
     }
+
+    if (output.length === 1) {
+      activitiesView.detailValue(output[0]);
+    }
+    output.forEach((activity) => activitiesView.renderActivityList(activity));
   });
 };
 
@@ -35,6 +39,7 @@ const handlerGoToActivty = () => {
       );
 
       resetActivtiesMenu();
+      console.log("button output :", selectedActivity);
 
       activitiesView.detailValue(selectedActivity);
     },

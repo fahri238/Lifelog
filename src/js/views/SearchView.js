@@ -1,13 +1,14 @@
 class SearchView {
+  _searchEl = document.querySelectorAll(".header__search-bar")[0];
+
   searchHandler(activities, submitHandler) {
-    const searchEl = document.querySelectorAll(".header__search-bar")[0];
     const suggestionOutput = document.querySelector(
       ".header__output-suggestion",
     );
     const formSearch = document.querySelector(".header__search-container");
     let output = [];
 
-    searchEl.addEventListener("input", (e) => {
+    this._searchEl.addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase();
       output = activities.filter((activity) =>
         activity.title.toLowerCase().includes(keyword),
@@ -15,7 +16,7 @@ class SearchView {
 
       suggestionOutput.classList.remove("hidden");
 
-      searchEl.style.borderRadius =
+      this._searchEl.style.borderRadius =
         output.length === 0
           ? "var(--border-radius-default)"
           : "var(--border-radius-default) var(--border-radius-default) 0 0";
@@ -34,12 +35,13 @@ class SearchView {
 
       if (!selectedEl) {
         suggestionOutput.classList.add("hidden");
-        searchEl.style.borderRadius = "var(--border-radius-default)";
+        this._searchEl.style.borderRadius = "var(--border-radius-default)";
       }
     });
 
     formSearch.addEventListener("submit", (e) => {
       e.preventDefault();
+      this._searchEl.value = "";
       submitHandler(output);
     });
   }
@@ -60,6 +62,7 @@ class SearchView {
       const selectedActivity = e.target.closest(".suggestion-item");
       if (!selectedActivity) return;
 
+      this._searchEl.value = "";
       moveToActivitiesMenu();
 
       handler(selectedActivity.id);
