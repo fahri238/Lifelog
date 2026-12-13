@@ -78,12 +78,12 @@ class DashboardViews {
     });
   }
 
-  goToClickedActivity(handler) {
+  goToClickedActivity(handler, moveToActivitiesMenu) {
     this._activityListContainer.addEventListener("click", (e) => {
       const selectedActivity = e.target.closest(".activity");
       if (!selectedActivity) return;
 
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
 
       handler(selectedActivity.id);
     });
@@ -112,7 +112,7 @@ class DashboardViews {
   }
 
   // HANDLE NEWEST ACTIVITY
-  newestActivityView(handlerActivity, handleGoto) {
+  newestActivityView(handlerActivity, handleGoto, moveToActivitiesMenu) {
     this._newestCardContainer.id = handlerActivity().id;
     this._newestTitle.textContent = handlerActivity().title;
     this._newestCategory.textContent = `Category: ${handlerActivity().category}`;
@@ -126,7 +126,7 @@ class DashboardViews {
     this._newestCardContainer.addEventListener("click", (e) => {
       if (!this._newestCardContainer) return;
 
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
 
       handleGoto(this._newestCardContainer.id);
     });
@@ -159,11 +159,11 @@ class DashboardViews {
   }
 
   // HANDLE PRODUCTIVE TIME TODAY
-  productyTime(handler) {
+  productyTime(handler, moveToActivitiesMenu) {
     this._cardDescription.textContent = handler();
 
     this._productyTimeCardContainer.addEventListener("click", () => {
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
     });
   }
 
@@ -172,13 +172,14 @@ class DashboardViews {
     statusActivityThisWeek,
     totalActivityThisWeek,
     totalActivityLastWeek,
+    moveToActivitiesMenu
   ) {
     this._activitiesThisWeekTotal.textContent = totalActivityThisWeek();
     this._activitiesLastWeekTotal.textContent = totalActivityLastWeek();
     this._countStatusTotal.textContent = statusActivityThisWeek();
 
     this._totalActivityWeekContainer.addEventListener("click", () =>
-      this._moveToActivitiesMenu(),
+      moveToActivitiesMenu(),
     );
   }
 

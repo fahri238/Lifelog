@@ -14,6 +14,7 @@ import {
   totalLastTwoWeek,
   weatherStatusModel,
 } from "../model/dashboardModel";
+import sidebarView from "../views/sidebarView";
 const activityData = state.activities;
 
 const defaultDashboardController = () => {
@@ -39,12 +40,15 @@ const sortingActivityList = () => {
 };
 
 const goToActivityController = () => {
-  dashboardView.goToClickedActivity((activityId) => {
-    const selectedActivity = activityData.find((activity) => {
-      return activity.id === Number(activityId);
-    });
-    activitiesView.detailValue(selectedActivity);
-  });
+  dashboardView.goToClickedActivity(
+    (activityId) => {
+      const selectedActivity = activityData.find((activity) => {
+        return activity.id === Number(activityId);
+      });
+      activitiesView.detailValue(selectedActivity);
+    },
+    () => sidebarView.moveToActivitiesMenu(),
+  );
 };
 
 // handle newest activity
@@ -62,6 +66,7 @@ const newestController = () => {
       activitiesView.categories(activityData);
       activitiesView.detailValue(activity);
     },
+    () => sidebarView.moveToActivitiesMenu(),
   );
 };
 
@@ -84,7 +89,9 @@ const topCategoryController = () => {
 
 // productivity time today
 const productivityTodayController = () => {
-  dashboardView.productyTime(productivityTodayModel);
+  dashboardView.productyTime(productivityTodayModel, () =>
+    sidebarView.moveToActivitiesMenu(),
+  );
 };
 
 // total activity this week
@@ -93,6 +100,7 @@ const getWeekController = () => {
     statusActivityWeek,
     totalActivityThisWeek,
     totalActivityLastWeek,
+    () => sidebarView.moveToActivitiesMenu(),
   );
 };
 
