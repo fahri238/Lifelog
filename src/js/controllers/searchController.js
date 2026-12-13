@@ -13,10 +13,18 @@ const handlerGoToActivty = () => {
       const selectedActivity = getActivityData().find(
         (activity) => activity.id === Number(activtyId),
       );
+
+      activitiesView.detailDefaultValue();
+      activitiesView.setFocusCategory("all");
+      activitiesView.removeActivityList();
+      const activityData = getActivityData() ? getActivityData() : [];
+      activityData.forEach((activity) =>
+        activitiesView.renderActivityList(activity),
+      );
+      
       activitiesView.detailValue(selectedActivity);
     },
     () => {
-      console.log("test");
       sidebarView.moveToActivitiesMenu();
     },
   );

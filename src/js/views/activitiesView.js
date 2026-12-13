@@ -371,8 +371,9 @@ class ActivitiesViews extends FormView {
   setFocusCategory(category) {
     const categoryBtns = document.querySelectorAll(".btn-category");
     const selectBtn = [...categoryBtns].find(
-      (el) => el.innerText.toLowerCase() === category,
+      (el) => el.textContent.toLowerCase().trim() === category,
     );
+
     categoryBtns.forEach((btn) => btn.classList.remove("btn-category-focus"));
     selectBtn.classList.add("btn-category-focus");
   }

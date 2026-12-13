@@ -6,8 +6,6 @@ class SidebarView {
   _activitiesContainer = document.querySelector("#activities");
   _activityMenu = document.getElementById("activity-menu");
 
-  _btnCategory = document.querySelectorAll(".btn-category");
-
   setFocusMenu(handler) {
     this.parentEl.addEventListener("click", (e) => {
       e.preventDefault();
@@ -35,7 +33,10 @@ class SidebarView {
       const targetContent = document.querySelector(targetId);
       if (targetContent) targetContent.classList.remove("hidden");
 
-      handler();
+      const isActivitiesMenu =
+        selectEl.innerText.toLowerCase() === "activities";
+      
+      handler(isActivitiesMenu);
     });
   }
 

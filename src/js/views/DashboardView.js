@@ -250,30 +250,6 @@ class DashboardViews {
     this._lastWeekTotal.textContent = data.lastWeekTotal;
   }
 
-  // move to activities menu
-  // default value = category all
-  _moveToActivitiesMenu(
-    categoryFocus = document.querySelector(".all-category"),
-  ) {
-    sidebarView.menusEl.forEach((menu) => menu.classList.remove("menu__focus"));
-    this._activityMenu.classList.add("menu__focus");
-
-    const dashboardIcon = document.querySelector(".bi-grid-1x2-fill");
-    const activitiesIcon = document.querySelector(".bi-clipboard");
-    dashboardIcon.classList.replace("bi-grid-1x2-fill", "bi-grid-1x2");
-    activitiesIcon.classList.replace("bi-clipboard", "bi-clipboard-fill");
-
-    sidebarView.contentsEl.forEach((content) =>
-      content.classList.add("hidden"),
-    );
-    this._activityContent.classList.remove("hidden");
-
-    this._btnCategory.forEach((btn) =>
-      btn.classList.remove("btn-category-focus"),
-    );
-    categoryFocus.classList.add("btn-category-focus");
-  }
-
   weatherStatusView(temp, condition, weatherIcon) {
     const weatherIconEl = document.querySelector(".weather-icon");
     const weatherTemp = document.querySelector(".weather-status");
