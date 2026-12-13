@@ -5,7 +5,6 @@ class SearchView {
       ".header__output-suggestion",
     );
 
-    // searchEl.forEach((el) => console.log(el));
     searchEl.addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase();
 
@@ -15,11 +14,14 @@ class SearchView {
 
       suggestionOutput.classList.remove("hidden");
 
+      console.log(output);
       searchEl.style.borderRadius =
-        "var(--border-radius-default) var(--border-radius-default) 0 0";
+        output.length === 0
+          ? "var(--border-radius-default)"
+          : "var(--border-radius-default) var(--border-radius-default) 0 0";
 
       suggestionOutput.replaceChildren();
-      output.forEach((activity) => {
+      output.slice(0, 5).forEach((activity) => {
         suggestionOutput.insertAdjacentHTML(
           "afterbegin",
           this._itemMarkup(activity),
