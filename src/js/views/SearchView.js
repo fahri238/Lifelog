@@ -22,7 +22,7 @@ class SearchView {
       output.forEach((activity) => {
         suggestionOutput.insertAdjacentHTML(
           "afterbegin",
-          this.itemMarkup(activity),
+          this._itemMarkup(activity),
         );
       });
     });
@@ -37,17 +37,26 @@ class SearchView {
     });
   }
 
-  outputMarkup(activity) {
-    return `<li class="activity" id="${activity.id}">
-      <span class="shorter-text">${activity.title}</span>
-    </li>`;
-  }
-
-  itemMarkup(activity) {
+  _itemMarkup(activity) {
     return `
     <li class="suggestion-item" id="${activity.id}">
       <span class="shorter-text">${activity.title}</span>
     </li>`;
+  }
+
+  goToClickedActivity(handler, moveToActivitiesMenu) {
+    const suggestionOutput = document.querySelector(
+      ".header__output-suggestion",
+    );
+
+    suggestionOutput.addEventListener("click", (e) => {
+      const selectedActivity = e.target.closest(".suggestion-item");
+      if (!selectedActivity) return;
+
+      moveToActivitiesMenu();
+
+      handler(selectedActivity.id);
+    });
   }
 }
 

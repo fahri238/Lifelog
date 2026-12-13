@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // ACTIVTIES MENU
   activitiesController.init();
 
+  // search
+  searchController.init();
+  
   // sorting
   sortingController.sortingDefaultController();
-
-  // search
-  searchController.handlerSearchController();
 });
