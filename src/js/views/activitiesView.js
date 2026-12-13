@@ -96,8 +96,8 @@ class ActivitiesViews extends FormView {
     this._rowContainer.replaceChildren();
   }
 
-  emptyActivityMarkup() {
-    return `
+  renderEmptyActivities() {
+    const emptyMarkup = `
     <li class="list-empty-state">
       <div class="empty-icon">
         <i class="bi bi-inbox"></i>
@@ -108,6 +108,8 @@ class ActivitiesViews extends FormView {
       </p>
     </li>
     `;
+
+    this._rowContainer.insertAdjacentHTML("afterbegin", emptyMarkup);
   }
 
   generateColorBadge(activityCategory) {
@@ -355,10 +357,7 @@ class ActivitiesViews extends FormView {
       this.removeActivityList();
 
       if (selectedActivity.length === 0 && selectedCategory !== "all") {
-        this._rowContainer.insertAdjacentHTML(
-          "afterbegin",
-          this.emptyActivityMarkup(),
-        );
+        this.renderEmptyActivities();
       }
 
       if (selectedCategory === "all")

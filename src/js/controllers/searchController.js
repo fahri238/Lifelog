@@ -16,12 +16,14 @@ const resetActivtiesMenu = () => {
 const handlerSearchController = () => {
   SearchView.searchHandler(getActivityData(), (output) => {
     sidebarView.moveToActivitiesMenu();
+    console.log(output);
     resetActivtiesMenu();
 
     activitiesView.removeActivityList();
-    output.forEach((activity) =>
-      activitiesView.renderActivityList(activity),
-    );
+    output.forEach((activity) => activitiesView.renderActivityList(activity));
+    if (output.length === 0) {
+      activitiesView.renderEmptyActivities();
+    }
   });
 };
 
