@@ -1,20 +1,20 @@
 class SearchView {
-  searchHandler(activities) {
+  searchHandler(activities, submitHandler) {
     const searchEl = document.querySelectorAll(".header__search-bar")[0];
     const suggestionOutput = document.querySelector(
       ".header__output-suggestion",
     );
+    const formSearch = document.querySelector(".header__search-container");
+    let output = [];
 
     searchEl.addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase();
-
-      const output = activities.filter((activity) =>
+      output = activities.filter((activity) =>
         activity.title.toLowerCase().includes(keyword),
       );
 
       suggestionOutput.classList.remove("hidden");
 
-      console.log(output);
       searchEl.style.borderRadius =
         output.length === 0
           ? "var(--border-radius-default)"
@@ -36,6 +36,11 @@ class SearchView {
         suggestionOutput.classList.add("hidden");
         searchEl.style.borderRadius = "var(--border-radius-default)";
       }
+    });
+
+    formSearch.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitHandler(output);
     });
   }
 

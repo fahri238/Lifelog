@@ -3,8 +3,26 @@ import activitiesView from "../views/activitiesView";
 import SearchView from "../views/SearchView";
 import sidebarView from "../views/sidebarView";
 
+const resetActivtiesMenu = () => {
+  activitiesView.detailDefaultValue();
+  activitiesView.setFocusCategory("all");
+  activitiesView.removeActivityList();
+  const activityData = getActivityData() ? getActivityData() : [];
+  activityData.forEach((activity) =>
+    activitiesView.renderActivityList(activity),
+  );
+};
+
 const handlerSearchController = () => {
-  SearchView.searchHandler(getActivityData());
+  SearchView.searchHandler(getActivityData(), (output) => {
+    sidebarView.moveToActivitiesMenu();
+    resetActivtiesMenu();
+
+    activitiesView.removeActivityList();
+    output.forEach((activity) =>
+      activitiesView.renderActivityList(activity),
+    );
+  });
 };
 
 const handlerGoToActivty = () => {
@@ -14,14 +32,8 @@ const handlerGoToActivty = () => {
         (activity) => activity.id === Number(activtyId),
       );
 
-      activitiesView.detailDefaultValue();
-      activitiesView.setFocusCategory("all");
-      activitiesView.removeActivityList();
-      const activityData = getActivityData() ? getActivityData() : [];
-      activityData.forEach((activity) =>
-        activitiesView.renderActivityList(activity),
-      );
-      
+      resetActivtiesMenu();
+
       activitiesView.detailValue(selectedActivity);
     },
     () => {
