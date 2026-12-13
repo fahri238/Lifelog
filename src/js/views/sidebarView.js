@@ -4,6 +4,10 @@ class SidebarView {
   contentsEl = document.querySelectorAll(".section-container");
   iconsEl = document.querySelectorAll(".menu__icon");
   _activitiesContainer = document.querySelector("#activities");
+  _activityMenu = document.getElementById("activity-menu");
+
+  _btnCategory = document.querySelectorAll(".btn-category");
+
 
   setFocusMenu(handler) {
     this.parentEl.addEventListener("click", (e) => {
@@ -42,6 +46,26 @@ class SidebarView {
     return [...iconEl.classList].at(0).includes("-fill")
       ? [...iconEl.classList].at(0).replace("-fill", "")
       : [...iconEl.classList].at(0);
+  }
+
+  moveToActivitiesMenu(
+    categoryFocus = document.querySelector(".all-category"),
+  ) {
+    this.menusEl.forEach((menu) => menu.classList.remove("menu__focus"));
+    this._activityMenu.classList.add("menu__focus");
+
+    const dashboardIcon = document.querySelector(".bi-grid-1x2-fill");
+    const activitiesIcon = document.querySelector(".bi-clipboard");
+    dashboardIcon.classList.replace("bi-grid-1x2-fill", "bi-grid-1x2");
+    activitiesIcon.classList.replace("bi-clipboard", "bi-clipboard-fill");
+
+    this.contentsEl.forEach((content) => content.classList.add("hidden"));
+    this._activitiesContainer.classList.remove("hidden");
+
+    this._btnCategory.forEach((btn) =>
+      btn.classList.remove("btn-category-focus"),
+    );
+    categoryFocus.classList.add("btn-category-focus");
   }
 }
 
