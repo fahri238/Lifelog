@@ -137,19 +137,13 @@ class DashboardViews {
   }
 
   // HANDLE TOP CATEGORY
-  topCategoryViews(nameCategory, totalCategory, handler) {
+  topCategoryViews(categoryName, totalCategory, handler, moveToActivitiesMenu) {
     this._totalCategory.textContent = totalCategory;
-    this._categoryName.textContent = nameCategory;
-    this._topCategoryDescription.innerHTML = `Goes to <span class="category-name"> ${nameCategory} </span>`;
+    this._categoryName.textContent = categoryName;
+    this._topCategoryDescription.innerHTML = `Goes to <span class="category-name"> ${categoryName} </span>`;
 
     this._topCategoryContainer.addEventListener("click", (e) => {
-      const test = [...this._btnCategory].find(
-        (activity) => activity.textContent.toLowerCase() === nameCategory,
-      );
-      this._moveToActivitiesMenu(
-        document.querySelector(`.${nameCategory}-category`),
-      );
-
+      moveToActivitiesMenu();
       handler();
     });
   }
@@ -172,7 +166,7 @@ class DashboardViews {
     statusActivityThisWeek,
     totalActivityThisWeek,
     totalActivityLastWeek,
-    moveToActivitiesMenu
+    moveToActivitiesMenu,
   ) {
     this._activitiesThisWeekTotal.textContent = totalActivityThisWeek();
     this._activitiesLastWeekTotal.textContent = totalActivityLastWeek();
@@ -308,7 +302,7 @@ class DashboardViews {
 
     // total activity this week
     this._activitiesThisWeekTotal.textContent = "00";
-    console.log(this._activitiesThisWeekTotal)
+    console.log(this._activitiesThisWeekTotal);
     this._activitiesLastWeekTotal.textContent = "00";
     const countStatusContainer = document.querySelector(".card__total-calc");
     countStatusContainer.innerHTML = `<span class="count-status">No</span> <br />Activity <br />Yet`;

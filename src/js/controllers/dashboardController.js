@@ -75,16 +75,24 @@ const topCategoryController = () => {
   if (!getActivityData()) return;
   const { categoryName, categoryTotal } = topCategoryModel();
 
-  dashboardView.topCategoryViews(categoryName, categoryTotal, () => {
-    const filteredCategory = [...activityData].filter(
-      (activity) => activity.category === categoryName,
-    );
+  dashboardView.topCategoryViews(
+    categoryName,
+    categoryTotal,
+    () => {
+      const filteredCategory = [...activityData].filter(
+        (activity) => activity.category === categoryName,
+      );
 
-    activitiesView.removeActivityList(activityData);
-    filteredCategory.forEach((activity) =>
-      activitiesView.renderActivityList(activity),
-    );
-  });
+      activitiesView.removeActivityList(activityData);
+      filteredCategory.forEach((activity) =>
+        activitiesView.renderActivityList(activity),
+      );
+    },
+    () => {
+      sidebarView.moveToActivitiesMenu();
+      activitiesView.setFocusCategory(categoryName);
+    },
+  );
 };
 
 // productivity time today

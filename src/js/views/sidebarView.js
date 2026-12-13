@@ -8,7 +8,6 @@ class SidebarView {
 
   _btnCategory = document.querySelectorAll(".btn-category");
 
-
   setFocusMenu(handler) {
     this.parentEl.addEventListener("click", (e) => {
       e.preventDefault();
@@ -36,9 +35,7 @@ class SidebarView {
       const targetContent = document.querySelector(targetId);
       if (targetContent) targetContent.classList.remove("hidden");
 
-      // default detail value, when activities container get clicked
-      if (!this._activitiesContainer.classList.contains("hidden"))
-        return handler();
+      handler();
     });
   }
 
@@ -48,9 +45,7 @@ class SidebarView {
       : [...iconEl.classList].at(0);
   }
 
-  moveToActivitiesMenu(
-    categoryFocus = document.querySelector(".all-category"),
-  ) {
+  moveToActivitiesMenu() {
     this.menusEl.forEach((menu) => menu.classList.remove("menu__focus"));
     this._activityMenu.classList.add("menu__focus");
 
@@ -61,11 +56,6 @@ class SidebarView {
 
     this.contentsEl.forEach((content) => content.classList.add("hidden"));
     this._activitiesContainer.classList.remove("hidden");
-
-    this._btnCategory.forEach((btn) =>
-      btn.classList.remove("btn-category-focus"),
-    );
-    categoryFocus.classList.add("btn-category-focus");
   }
 }
 
