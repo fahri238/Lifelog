@@ -1,22 +1,27 @@
 class SearchView {
   _searchEls = document.querySelectorAll(".header__search-container");
   _suggestionEls = document.querySelectorAll(".header__output-suggestion");
-
+  _formSearchBars = document.querySelectorAll(".header__search-container");
   _searchEl;
+  _output;
 
   searchHandler(activities, submitHandler) {
-    const formSearchBars = document.querySelectorAll(
-      ".header__search-container",
-    );
-    let output = [];
-
     // handle input and suggestion output
-    formSearchBars.forEach((searchBar) => {
+    this._handleSuggestionOutputs(activities);
+
+    // remove suggestion output if user click anywhere but search bar
+    this._removeSuggestion();
+
+    // handle click search button (submit search)
+    this._submitSearchActivities(submitHandler);
+  }
+
+  _handleSuggestionOutputs(activities) {
+    this._formSearchBars.forEach((searchBar) => {
       searchBar.addEventListener("input", (e) => {
         this._searchEl = e.target.closest(".header__search-bar");
-
         const keyword = e.target.value.toLowerCase();
-        output = activities.filter((activity) =>
+        this._output = activities.filter((activity) =>
           activity.title.toLowerCase().includes(keyword),
         );
 
@@ -25,7 +30,7 @@ class SearchView {
 
           suggestionOutput.replaceChildren();
 
-          output.slice(0, 5).forEach((activity) => {
+          this._output.slice(0, 5).forEach((activity) => {
             suggestionOutput.insertAdjacentHTML(
               "afterbegin",
               this._itemMarkup(activity),
@@ -34,13 +39,14 @@ class SearchView {
         });
 
         this._searchEl.style.borderRadius =
-          output.length === 0
+          this._output.length === 0
             ? "var(--border-radius-default)"
             : "var(--border-radius-default) var(--border-radius-default) 0 0";
       });
     });
+  }
 
-    // remove suggestion output if user click anywhere but search bar
+  _removeSuggestion() {
     document.addEventListener("click", (e) => {
       if (!this._searchEl) return;
       const selectedEl = Boolean(e.target.closest(".header__search-bar"));
@@ -52,13 +58,14 @@ class SearchView {
         this._searchEl.style.borderRadius = "var(--border-radius-default)";
       }
     });
+  }
 
-    // handle click search button (submit search)
-    formSearchBars.forEach((searchBar) => {
+  _submitSearchActivities(submitHandler) {
+    this._formSearchBars.forEach((searchBar) => {
       searchBar.addEventListener("submit", (e) => {
         e.preventDefault();
         this._searchEl.value = "";
-        submitHandler(output);
+        submitHandler(this._output);
       });
     });
   }
