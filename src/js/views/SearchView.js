@@ -1,11 +1,10 @@
 class SearchView {
   _searchEls = document.querySelectorAll(".header__search-container");
+  _suggestionEls = document.querySelectorAll(".header__output-suggestion");
+
   _searchEl;
 
   searchHandler(activities, submitHandler) {
-    const suggestionEls = document.querySelectorAll(
-      ".header__output-suggestion",
-    );
     const formSearchBars = document.querySelectorAll(
       ".header__search-container",
     );
@@ -21,7 +20,7 @@ class SearchView {
           activity.title.toLowerCase().includes(keyword),
         );
 
-        suggestionEls.forEach((suggestionOutput) => {
+        this._suggestionEls.forEach((suggestionOutput) => {
           suggestionOutput.classList.remove("hidden");
 
           suggestionOutput.replaceChildren();
@@ -47,7 +46,7 @@ class SearchView {
       const selectedEl = Boolean(e.target.closest(".header__search-bar"));
 
       if (!selectedEl) {
-        suggestionEls.forEach((suggestionOutput) => {
+        this._suggestionEls.forEach((suggestionOutput) => {
           suggestionOutput.classList.add("hidden");
         });
         this._searchEl.style.borderRadius = "var(--border-radius-default)";
@@ -64,15 +63,6 @@ class SearchView {
     });
   }
 
-  _getSearchEl(handler) {
-    const searchElAll = document.querySelectorAll(".header__search-container");
-    searchElAll.forEach((el) =>
-      el.addEventListener("input", () => {
-        handler(el.classList.contains("search-dashboard-menu"));
-      }),
-    );
-  }
-
   _itemMarkup(activity) {
     return `
     <li class="suggestion-item" id="${activity.id}">
@@ -80,20 +70,17 @@ class SearchView {
     </li>`;
   }
 
-  goToClickedActivity(handler, moveToActivitiesMenu) {
-    const suggestionOutput = document.querySelector(
-      ".header__output-suggestion",
-    );
+  // goToClickedActivity(handler, moveToActivitiesMenu) {
+  goToClickedActivity(handler) {
+    this._suggestionEls.forEach((suggestionOutput) => {
+      suggestionOutput.addEventListener("click", (e) => {
+        const selectedActivity = e.target.closest(".suggestion-item");
+        if (!selectedActivity) return;
 
-    suggestionOutput.addEventListener("click", (e) => {
-      const selectedActivity = e.target.closest(".suggestion-item");
-      if (!selectedActivity) return;
+        this._searchEl.value = "";
 
-      console.log(this._searchEl);
-      this._searchEl.value = "";
-      moveToActivitiesMenu();
-
-      handler(selectedActivity.id);
+        handler(selectedActivity.id);
+      });
     });
   }
 }

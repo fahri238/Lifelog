@@ -35,7 +35,7 @@ class SidebarView {
 
       const isActivitiesMenu =
         selectEl.innerText.toLowerCase() === "activities";
-      
+
       handler(isActivitiesMenu);
     });
   }
@@ -52,6 +52,7 @@ class SidebarView {
 
     const dashboardIcon = document.querySelector(".bi-grid-1x2-fill");
     const activitiesIcon = document.querySelector(".bi-clipboard");
+    if (!activitiesIcon) return;
     dashboardIcon.classList.replace("bi-grid-1x2-fill", "bi-grid-1x2");
     activitiesIcon.classList.replace("bi-clipboard", "bi-clipboard-fill");
 

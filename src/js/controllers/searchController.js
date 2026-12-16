@@ -32,21 +32,16 @@ const handlerSearchController = () => {
 };
 
 const handlerGoToActivty = () => {
-  SearchView.goToClickedActivity(
-    (activtyId) => {
-      const selectedActivity = getActivityData().find(
-        (activity) => activity.id === Number(activtyId),
-      );
+  SearchView.goToClickedActivity((activtyId) => {
+    const selectedActivity = getActivityData().find(
+      (activity) => activity.id === Number(activtyId),
+    );
 
-      resetActivtiesMenu();
-      console.log("button output :", selectedActivity);
+    resetActivtiesMenu();
 
-      activitiesView.detailValue(selectedActivity);
-    },
-    () => {
-      sidebarView.moveToActivitiesMenu();
-    },
-  );
+    sidebarView.moveToActivitiesMenu();
+    activitiesView.detailValue(selectedActivity);
+  });
 };
 
 export const init = () => {
