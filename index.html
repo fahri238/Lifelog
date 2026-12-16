@@ -71,9 +71,14 @@
       <div class="section__header">
         <h2 class="title">Dashboard</h2>
 
-        <form action="/search" method="GET" class="header__search-container">
+        <form
+          action="/search"
+          method="GET"
+          class="header__search-container search-dashboard-menu"
+        >
           <div class="header__search-wrapper">
             <input
+              id="dashboard-menu-search"
               class="header__search-bar"
               type="search"
               name="q"
@@ -86,7 +91,6 @@
                 <span class="shorter-text">Fahri</span>
               </li> -->
             </ul>
-
           </div>
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
@@ -264,13 +268,22 @@
         <h2 class="title">Inputed Activities</h2>
 
         <form action="/search" method="GET" class="header__search-container">
-          <input
-            class="header__search-bar"
-            type="search"
-            name="q"
-            placeholder="Search Activity..."
-            required
-          />
+          <div class="header__search-wrapper">
+            <input
+              id="activities-menu-search"
+              class="header__search-bar"
+              type="search"
+              name="q"
+              placeholder="Search Activity..."
+              required
+            />
+
+            <ul class="header__output-suggestion hidden">
+              <!-- <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li> -->
+            </ul>
+          </div>
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
           </button>

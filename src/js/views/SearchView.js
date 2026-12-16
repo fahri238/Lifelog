@@ -1,49 +1,76 @@
 class SearchView {
-  _searchEl = document.querySelectorAll(".header__search-bar")[0];
+  _searchEls = document.querySelectorAll(".header__search-container");
+  _searchEl;
 
   searchHandler(activities, submitHandler) {
-    const suggestionOutput = document.querySelector(
+    const suggestionEls = document.querySelectorAll(
       ".header__output-suggestion",
     );
-    const formSearch = document.querySelector(".header__search-container");
+    const formSearchBars = document.querySelectorAll(
+      ".header__search-container",
+    );
     let output = [];
 
-    this._searchEl.addEventListener("input", (e) => {
-      const keyword = e.target.value.toLowerCase();
-      output = activities.filter((activity) =>
-        activity.title.toLowerCase().includes(keyword),
-      );
+    // handle input and suggestion output
+    formSearchBars.forEach((searchBar) => {
+      searchBar.addEventListener("input", (e) => {
+        this._searchEl = e.target.closest(".header__search-bar");
 
-      suggestionOutput.classList.remove("hidden");
-
-      this._searchEl.style.borderRadius =
-        output.length === 0
-          ? "var(--border-radius-default)"
-          : "var(--border-radius-default) var(--border-radius-default) 0 0";
-
-      suggestionOutput.replaceChildren();
-      output.slice(0, 5).forEach((activity) => {
-        suggestionOutput.insertAdjacentHTML(
-          "afterbegin",
-          this._itemMarkup(activity),
+        const keyword = e.target.value.toLowerCase();
+        output = activities.filter((activity) =>
+          activity.title.toLowerCase().includes(keyword),
         );
+
+        suggestionEls.forEach((suggestionOutput) => {
+          suggestionOutput.classList.remove("hidden");
+
+          suggestionOutput.replaceChildren();
+
+          output.slice(0, 5).forEach((activity) => {
+            suggestionOutput.insertAdjacentHTML(
+              "afterbegin",
+              this._itemMarkup(activity),
+            );
+          });
+        });
+
+        this._searchEl.style.borderRadius =
+          output.length === 0
+            ? "var(--border-radius-default)"
+            : "var(--border-radius-default) var(--border-radius-default) 0 0";
       });
     });
 
+    // remove suggestion output if user click anywhere but search bar
     document.addEventListener("click", (e) => {
+      if (!this._searchEl) return;
       const selectedEl = Boolean(e.target.closest(".header__search-bar"));
 
       if (!selectedEl) {
-        suggestionOutput.classList.add("hidden");
+        suggestionEls.forEach((suggestionOutput) => {
+          suggestionOutput.classList.add("hidden");
+        });
         this._searchEl.style.borderRadius = "var(--border-radius-default)";
       }
     });
 
-    formSearch.addEventListener("submit", (e) => {
-      e.preventDefault();
-      this._searchEl.value = "";
-      submitHandler(output);
+    // handle click search button (submit search)
+    formSearchBars.forEach((searchBar) => {
+      searchBar.addEventListener("submit", (e) => {
+        e.preventDefault();
+        this._searchEl.value = "";
+        submitHandler(output);
+      });
     });
+  }
+
+  _getSearchEl(handler) {
+    const searchElAll = document.querySelectorAll(".header__search-container");
+    searchElAll.forEach((el) =>
+      el.addEventListener("input", () => {
+        handler(el.classList.contains("search-dashboard-menu"));
+      }),
+    );
   }
 
   _itemMarkup(activity) {
@@ -62,6 +89,7 @@ class SearchView {
       const selectedActivity = e.target.closest(".suggestion-item");
       if (!selectedActivity) return;
 
+      console.log(this._searchEl);
       this._searchEl.value = "";
       moveToActivitiesMenu();
 
