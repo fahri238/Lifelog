@@ -73,16 +73,18 @@
 
         <form
           action="/search"
-          method="GET"
+        
           class="header__search-container search-dashboard-menu"
         >
           <div class="header__search-wrapper">
             <input
               id="dashboard-menu-search"
               class="header__search-bar"
+              autocomplete="off"
               type="search"
               name="q"
               placeholder="Search Activity..."
+              aria-label="Search activity"
               required
             />
 
@@ -267,14 +269,16 @@
       <div class="section__header">
         <h2 class="title">Inputed Activities</h2>
 
-        <form action="/search" method="GET" class="header__search-container">
+        <form action="/search" class="header__search-container">
           <div class="header__search-wrapper">
             <input
               id="activities-menu-search"
               class="header__search-bar"
+              autocomplete="off"
               type="search"
               name="q"
               placeholder="Search Activity..."
+              aria-label="Search activity"
               required
             />
 

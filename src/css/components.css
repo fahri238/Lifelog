@@ -183,7 +183,7 @@
   height: 1px;
   background-color: rgba(31, 27, 46, 0.12); /* Ungu gelap transparan 12% */
 }
-.suggestion-item:hover {
+.suggestion-item:hover, .suggestion-item.is-active {
   background-color: #bab0e6;
 }
 
