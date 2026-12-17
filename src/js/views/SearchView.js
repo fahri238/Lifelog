@@ -4,6 +4,7 @@ class SearchView {
   _formSearchBars = document.querySelectorAll(".header__search-container");
   _searchEl;
   _output;
+  _activityIndex;
 
   searchHandler(outputHandler, submitHandler) {
     // handle input and suggestion output
@@ -40,6 +41,11 @@ class SearchView {
           this._output.length === 0
             ? "var(--border-radius-default)"
             : "var(--border-radius-default) var(--border-radius-default) 0 0";
+
+        if (!this._searchEl.dataset.keydownReady) {
+          this.keyDownSearch(this._searchEl);
+          this._searchEl.dataset.keydownReady = "true";
+        }
       });
     });
   }
@@ -93,6 +99,70 @@ class SearchView {
         handler(selectedActivity.dataset.id);
       });
     });
+  }
+
+  searchActive() {
+    document.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, textarea")) return;
+      if (e.key === "k") {
+        const searchBars = document.querySelectorAll(".header__search-bar");
+        const searchActiveMenu = [...searchBars].filter((searchBar) =>
+          searchBar.checkVisibility(),
+        )[0];
+
+        e.preventDefault();
+        searchActiveMenu.focus();
+      }
+    });
+  }
+
+  keyDownSearch(searchBarEl) {
+    const suggestionOutput = document.querySelector(
+      ".header__output-suggestion",
+    );
+
+    this._activityIndex = -1;
+
+    searchBarEl.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.target.value = "";
+        suggestionOutput.classList.add("hidden");
+        e.target.style.borderRadius = "var(--border-radius-default)";
+        e.target.blur();
+      }
+
+      const items = document.querySelectorAll(".suggestion-item");
+      if (!items || items.length === 0) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        this._activityIndex = (this._activityIndex + 1) % items.length;
+        this._activeItem(items);
+        console.log(this._activityIndex);
+      }
+
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+
+        this._activityIndex =
+          (this._activityIndex - 1 + items.length) % items.length;
+
+        this._activeItem(items);
+        console.log(this._activityIndex);
+      }
+
+      if (e.key === "Enter") {
+        const activeEl = items[this._activityIndex];
+        if (!activeEl) return;
+        activeEl.click();
+      }
+    });
+  }
+
+  _activeItem(items) {
+    items.forEach((item, index) =>
+      item.classList.toggle("is-active", index === this._activityIndex),
+    );
   }
 }
 

@@ -51,5 +51,5 @@ const handlerGoToActivity = () => {
 export const init = () => {
   handlerSearchController();
   handlerGoToActivity();
-  SearchView.keyDownSearch();
+  SearchView.searchActive()
 };
