@@ -5,9 +5,9 @@ class SearchView {
   _searchEl;
   _output;
 
-  searchHandler(activities, submitHandler) {
+  searchHandler(outputHandler, submitHandler) {
     // handle input and suggestion output
-    this._handleSuggestionOutputs(activities);
+    this._handleSuggestionOutputs(outputHandler);
 
     // remove suggestion output if user click anywhere but search bar
     this._removeSuggestion();
@@ -16,27 +16,25 @@ class SearchView {
     this._submitSearchActivities(submitHandler);
   }
 
-  _handleSuggestionOutputs(activities) {
+  _handleSuggestionOutputs(outputHandler) {
     this._formSearchBars.forEach((searchBar) => {
       searchBar.addEventListener("input", (e) => {
-        this._searchEl = e.target.closest(".header__search-bar");
+        this._searchEl = searchBar.querySelector(".header__search-bar");
         const keyword = e.target.value.toLowerCase();
-        this._output = activities.filter((activity) =>
-          activity.title.toLowerCase().includes(keyword),
+        this._output = outputHandler(keyword);
+
+        const suggestionOutput = searchBar.querySelector(
+          ".header__output-suggestion",
         );
 
-        this._suggestionEls.forEach((suggestionOutput) => {
-          suggestionOutput.classList.remove("hidden");
+        suggestionOutput.classList.remove("hidden");
 
-          suggestionOutput.replaceChildren();
+        suggestionOutput.replaceChildren();
 
-          this._output.slice(0, 5).forEach((activity) => {
-            suggestionOutput.insertAdjacentHTML(
-              "afterbegin",
-              this._itemMarkup(activity),
-            );
-          });
-        });
+        const item = this._output
+          .slice(-5)
+          .map((activity) => this._itemMarkup(activity));
+        suggestionOutput.append(...item);
 
         this._searchEl.style.borderRadius =
           this._output.length === 0
@@ -71,10 +69,16 @@ class SearchView {
   }
 
   _itemMarkup(activity) {
-    return `
-    <li class="suggestion-item" id="${activity.id}">
-      <span class="shorter-text">${activity.title}</span>
-    </li>`;
+    const li = document.createElement("li");
+    li.className = "suggestion-item";
+    li.dataset.id = activity.id;
+
+    const span = document.createElement("span");
+    span.className = "shorter-text";
+    span.textContent = activity.title;
+    li.append(span);
+
+    return li;
   }
 
   // goToClickedActivity(handler, moveToActivitiesMenu) {
@@ -86,7 +90,7 @@ class SearchView {
 
         this._searchEl.value = "";
 
-        handler(selectedActivity.id);
+        handler(selectedActivity.dataset.id);
       });
     });
   }

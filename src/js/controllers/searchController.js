@@ -1,43 +1,47 @@
+import { outputModel } from "../model/searchModel";
 import { getActivityData } from "../model/state";
 import activitiesView from "../views/activitiesView";
 import SearchView from "../views/SearchView";
 import sidebarView from "../views/sidebarView";
 
-const resetActivtiesMenu = () => {
+const resetActivitiesMenu = (activity) => {
   activitiesView.detailDefaultValue();
   activitiesView.setFocusCategory("all");
   activitiesView.removeActivityList();
-  const activityData = getActivityData() ? getActivityData() : [];
-  activityData.forEach((activity) =>
-    activitiesView.renderActivityList(activity),
-  );
+  const activityData = activity || [];
+  activitiesView.renderActivityList(activityData);
 };
 
 const handlerSearchController = () => {
-  SearchView.searchHandler(getActivityData(), (output) => {
-    sidebarView.moveToActivitiesMenu();
-    resetActivtiesMenu();
+  SearchView.searchHandler(
+    (keyword) => {
+      return outputModel(keyword);
+    },
+    (output) => {
+      sidebarView.moveToActivitiesMenu();
+      resetActivitiesMenu();
 
-    activitiesView.removeActivityList();
-    if (output.length === 0) {
-      activitiesView.renderEmptyActivities();
-      return;
-    }
+      activitiesView.removeActivityList();
+      if (output.length === 0) {
+        activitiesView.renderEmptyActivities();
+        return;
+      }
 
-    if (output.length === 1) {
-      activitiesView.detailValue(output[0]);
-    }
-    output.forEach((activity) => activitiesView.renderActivityList(activity));
-  });
+      if (output.length === 1) {
+        activitiesView.detailValue(output[0]);
+      }
+      output.forEach((activity) => activitiesView.renderActivityList(activity));
+    },
+  );
 };
 
-const handlerGoToActivty = () => {
-  SearchView.goToClickedActivity((activtyId) => {
+const handlerGoToActivity = () => {
+  SearchView.goToClickedActivity((activityId) => {
     const selectedActivity = getActivityData().find(
-      (activity) => activity.id === Number(activtyId),
+      (activity) => activity.id === Number(activityId),
     );
 
-    resetActivtiesMenu();
+    resetActivitiesMenu(selectedActivity);
 
     sidebarView.moveToActivitiesMenu();
     activitiesView.detailValue(selectedActivity);
@@ -46,5 +50,6 @@ const handlerGoToActivty = () => {
 
 export const init = () => {
   handlerSearchController();
-  handlerGoToActivty();
+  handlerGoToActivity();
+  SearchView.keyDownSearch();
 };
