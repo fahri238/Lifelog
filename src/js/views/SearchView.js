@@ -106,7 +106,7 @@ class SearchView {
     document.addEventListener("keydown", (e) => {
       if (e.target.matches("input, textarea")) return;
       if (e.key === "k") {
-        const searchBars = document.querySelectorAll(".header__search-bar");
+        const searchBars = e.closest(".header__search-bar");
         const searchActiveMenu = [...searchBars].filter((searchBar) =>
           searchBar.checkVisibility(),
         )[0];
@@ -133,7 +133,12 @@ class SearchView {
         e.target.blur();
       }
 
-      const items = document.querySelectorAll(".suggestion-item");
+      // const items = document.querySelectorAll(".suggestion-item");
+      const items = searchBarEl
+        .closest("form")
+        .querySelectorAll(".suggestion-item");
+
+      
       if (!items || items.length === 0) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
