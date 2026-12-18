@@ -1,6 +1,4 @@
 import { formattedCreatedAt } from "../helpers/format";
-import sidebarView, * as SideBar from "./sidebarView";
-
 class DashboardViews {
   // list of activities
   _activityListContainer = document.querySelector(".activities-list");
@@ -34,6 +32,7 @@ class DashboardViews {
   _activitiesLastWeekTotal = document.querySelector(".total-last-week");
   _countStatusTotal = document.querySelector(".count-status");
   _totalActivityWeekContainer = document.querySelectorAll(".card")[1];
+  _countStatusContainer = document.querySelector(".card__total-calc");
 
   // top category
   _topCategoryContainer = document.querySelectorAll(".card")[3];
@@ -172,6 +171,8 @@ class DashboardViews {
     this._activitiesLastWeekTotal.textContent = totalActivityLastWeek();
     this._countStatusTotal.textContent = statusActivityThisWeek();
 
+    this._countStatusContainer.innerHTML = `<span class="count-status">${statusActivityThisWeek()}</span> <br />than last <br />Week`;
+
     this._totalActivityWeekContainer.addEventListener("click", () =>
       moveToActivitiesMenu(),
     );
@@ -278,10 +279,8 @@ class DashboardViews {
 
     // total activity this week
     this._activitiesThisWeekTotal.textContent = "00";
-    console.log(this._activitiesThisWeekTotal);
     this._activitiesLastWeekTotal.textContent = "00";
-    const countStatusContainer = document.querySelector(".card__total-calc");
-    countStatusContainer.innerHTML = `<span class="count-status">No</span> <br />Activity <br />Yet`;
+    this._countStatusContainer.innerHTML = `<span class="count-status">No</span> <br />Activity <br />Yet`;
 
     // producty time today
     this._cardDescription.textContent = "00h 00m";
