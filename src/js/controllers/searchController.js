@@ -4,12 +4,10 @@ import activitiesView from "../views/activitiesView";
 import SearchView from "../views/SearchView";
 import sidebarView from "../views/sidebarView";
 
-const resetActivitiesMenu = (activity) => {
+const resetActivitiesMenu = () => {
   activitiesView.detailDefaultValue();
   activitiesView.setFocusCategory("all");
   activitiesView.removeActivityList();
-  const activityData = activity || [];
-  activitiesView.renderActivityList(activityData);
 };
 
 const handlerSearchController = () => {
@@ -41,9 +39,11 @@ const handlerGoToActivity = () => {
       (activity) => activity.id === Number(activityId),
     );
 
-    resetActivitiesMenu(selectedActivity);
+    resetActivitiesMenu();
+    activitiesView.renderActivityList(selectedActivity);
 
     sidebarView.moveToActivitiesMenu();
+    if (!selectedActivity) return;
     activitiesView.detailValue(selectedActivity);
   });
 };
@@ -51,5 +51,5 @@ const handlerGoToActivity = () => {
 export const init = () => {
   handlerSearchController();
   handlerGoToActivity();
-  SearchView.searchActive()
+  SearchView.searchActive();
 };
