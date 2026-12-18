@@ -23,6 +23,7 @@ class SearchView {
         this._searchEl = searchBar.querySelector(".header__search-bar");
         const keyword = e.target.value.toLowerCase();
         this._output = outputHandler(keyword);
+        this._activityIndex = -1;
 
         const suggestionOutput = searchBar.querySelector(
           ".header__output-suggestion",
@@ -138,7 +139,6 @@ class SearchView {
         e.preventDefault();
         this._activityIndex = (this._activityIndex + 1) % items.length;
         this._activeItem(items);
-        console.log(this._activityIndex);
       }
 
       if (e.key === "ArrowUp") {
@@ -148,12 +148,12 @@ class SearchView {
           (this._activityIndex - 1 + items.length) % items.length;
 
         this._activeItem(items);
-        console.log(this._activityIndex);
       }
 
       if (e.key === "Enter") {
         const activeEl = items[this._activityIndex];
         if (!activeEl) return;
+        e.preventDefault();
         activeEl.click();
       }
     });
