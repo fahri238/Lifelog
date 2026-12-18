@@ -4,7 +4,7 @@ class SearchView {
   _formSearchBars = document.querySelectorAll(".header__search-container");
   _searchEl;
   _output;
-  _activityIndex;
+  _activeIndex;
 
   searchHandler(outputHandler, submitHandler) {
     // handle input and suggestion output
@@ -23,7 +23,7 @@ class SearchView {
         this._searchEl = searchBar.querySelector(".header__search-bar");
         const keyword = e.target.value.toLowerCase();
         this._output = outputHandler(keyword);
-        this._activityIndex = -1;
+        this._activeIndex = -1;
 
         const suggestionOutput = searchBar.querySelector(
           ".header__output-suggestion",
@@ -110,7 +110,7 @@ class SearchView {
 
       if (target) return;
 
-      if (e.key === "k") {
+      if (e.key === "k" || e.key === "K") {
         const searchBars = document.querySelectorAll(".header__search-bar");
         const searchActiveMenu = [...searchBars].filter((searchBar) =>
           searchBar.checkVisibility(),
@@ -131,7 +131,7 @@ class SearchView {
       ".header__output-suggestion",
     );
 
-    this._activityIndex = -1;
+    this._activeIndex = -1;
 
     searchBarEl.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -150,21 +150,21 @@ class SearchView {
       if (!items || items.length === 0) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        this._activityIndex = (this._activityIndex + 1) % items.length;
+        this._activeIndex = (this._activeIndex + 1) % items.length;
         this._activeItem(items);
       }
 
       if (e.key === "ArrowUp") {
         e.preventDefault();
 
-        this._activityIndex =
-          (this._activityIndex - 1 + items.length) % items.length;
+        this._activeIndex =
+          (this._activeIndex - 1 + items.length) % items.length;
 
         this._activeItem(items);
       }
 
       if (e.key === "Enter") {
-        const activeEl = items[this._activityIndex];
+        const activeEl = items[this._activeIndex];
         if (!activeEl) return;
         e.preventDefault();
         activeEl.click();
@@ -174,7 +174,7 @@ class SearchView {
 
   _activeItem(items) {
     items.forEach((item, index) =>
-      item.classList.toggle("is-active", index === this._activityIndex),
+      item.classList.toggle("is-active", index === this._activeIndex),
     );
   }
 }
