@@ -96,8 +96,8 @@ class ActivitiesViews extends FormView {
     this._rowContainer.replaceChildren();
   }
 
-  emptyActivityMarkup() {
-    return `
+  renderEmptyActivities() {
+    const emptyMarkup = `
     <li class="list-empty-state">
       <div class="empty-icon">
         <i class="bi bi-inbox"></i>
@@ -108,6 +108,8 @@ class ActivitiesViews extends FormView {
       </p>
     </li>
     `;
+
+    this._rowContainer.insertAdjacentHTML("afterbegin", emptyMarkup);
   }
 
   generateColorBadge(activityCategory) {
@@ -337,19 +339,17 @@ class ActivitiesViews extends FormView {
     });
   }
 
-  // category focus
+  // category
   categories(activies) {
     const categories = document.querySelector(".category");
-    const categoryBtns = document.querySelectorAll(".btn-category");
 
     categories.addEventListener("click", (e) => {
       const selectBtn = e.target.closest(".btn-category");
       if (!selectBtn) return;
 
-      categoryBtns.forEach((btn) => btn.classList.remove("btn-category-focus"));
-      selectBtn.classList.add("btn-category-focus");
-
       const selectedCategory = selectBtn.innerText.toLowerCase();
+
+      this.setFocusCategory(selectedCategory);
       const selectedActivity = activies.filter((activity) => {
         return activity.category === selectedCategory;
       });
@@ -357,10 +357,7 @@ class ActivitiesViews extends FormView {
       this.removeActivityList();
 
       if (selectedActivity.length === 0 && selectedCategory !== "all") {
-        this._rowContainer.insertAdjacentHTML(
-          "afterbegin",
-          this.emptyActivityMarkup(),
-        );
+        this.renderEmptyActivities();
       }
 
       if (selectedCategory === "all")
@@ -368,6 +365,16 @@ class ActivitiesViews extends FormView {
 
       selectedActivity.forEach((activity) => this.renderActivityList(activity));
     });
+  }
+
+  setFocusCategory(category) {
+    const categoryBtns = document.querySelectorAll(".btn-category");
+    const selectBtn = [...categoryBtns].find(
+      (el) => el.textContent.toLowerCase().trim() === category,
+    );
+
+    categoryBtns.forEach((btn) => btn.classList.remove("btn-category-focus"));
+    selectBtn.classList.add("btn-category-focus");
   }
 }
 

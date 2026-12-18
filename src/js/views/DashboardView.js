@@ -78,12 +78,12 @@ class DashboardViews {
     });
   }
 
-  goToClickedActivity(handler) {
+  goToClickedActivity(handler, moveToActivitiesMenu) {
     this._activityListContainer.addEventListener("click", (e) => {
       const selectedActivity = e.target.closest(".activity");
       if (!selectedActivity) return;
 
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
 
       handler(selectedActivity.id);
     });
@@ -112,7 +112,7 @@ class DashboardViews {
   }
 
   // HANDLE NEWEST ACTIVITY
-  newestActivityView(handlerActivity, handleGoto) {
+  newestActivityView(handlerActivity, handleGoto, moveToActivitiesMenu) {
     this._newestCardContainer.id = handlerActivity().id;
     this._newestTitle.textContent = handlerActivity().title;
     this._newestCategory.textContent = `Category: ${handlerActivity().category}`;
@@ -126,7 +126,7 @@ class DashboardViews {
     this._newestCardContainer.addEventListener("click", (e) => {
       if (!this._newestCardContainer) return;
 
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
 
       handleGoto(this._newestCardContainer.id);
     });
@@ -137,19 +137,13 @@ class DashboardViews {
   }
 
   // HANDLE TOP CATEGORY
-  topCategoryViews(nameCategory, totalCategory, handler) {
+  topCategoryViews(categoryName, totalCategory, handler, moveToActivitiesMenu) {
     this._totalCategory.textContent = totalCategory;
-    this._categoryName.textContent = nameCategory;
-    this._topCategoryDescription.innerHTML = `Goes to <span class="category-name"> ${nameCategory} </span>`;
+    this._categoryName.textContent = categoryName;
+    this._topCategoryDescription.innerHTML = `Goes to <span class="category-name"> ${categoryName} </span>`;
 
     this._topCategoryContainer.addEventListener("click", (e) => {
-      const test = [...this._btnCategory].find(
-        (activity) => activity.textContent.toLowerCase() === nameCategory,
-      );
-      this._moveToActivitiesMenu(
-        document.querySelector(`.${nameCategory}-category`),
-      );
-
+      moveToActivitiesMenu();
       handler();
     });
   }
@@ -159,11 +153,11 @@ class DashboardViews {
   }
 
   // HANDLE PRODUCTIVE TIME TODAY
-  productyTime(handler) {
+  productyTime(handler, moveToActivitiesMenu) {
     this._cardDescription.textContent = handler();
 
     this._productyTimeCardContainer.addEventListener("click", () => {
-      this._moveToActivitiesMenu();
+      moveToActivitiesMenu();
     });
   }
 
@@ -172,13 +166,14 @@ class DashboardViews {
     statusActivityThisWeek,
     totalActivityThisWeek,
     totalActivityLastWeek,
+    moveToActivitiesMenu,
   ) {
     this._activitiesThisWeekTotal.textContent = totalActivityThisWeek();
     this._activitiesLastWeekTotal.textContent = totalActivityLastWeek();
     this._countStatusTotal.textContent = statusActivityThisWeek();
 
     this._totalActivityWeekContainer.addEventListener("click", () =>
-      this._moveToActivitiesMenu(),
+      moveToActivitiesMenu(),
     );
   }
 
@@ -255,30 +250,6 @@ class DashboardViews {
     this._lastWeekTotal.textContent = data.lastWeekTotal;
   }
 
-  // move to activities menu
-  // default value = category all
-  _moveToActivitiesMenu(
-    categoryFocus = document.querySelector(".all-category"),
-  ) {
-    sidebarView.menusEl.forEach((menu) => menu.classList.remove("menu__focus"));
-    this._activityMenu.classList.add("menu__focus");
-
-    const dashboardIcon = document.querySelector(".bi-grid-1x2-fill");
-    const activitiesIcon = document.querySelector(".bi-clipboard");
-    dashboardIcon.classList.replace("bi-grid-1x2-fill", "bi-grid-1x2");
-    activitiesIcon.classList.replace("bi-clipboard", "bi-clipboard-fill");
-
-    sidebarView.contentsEl.forEach((content) =>
-      content.classList.add("hidden"),
-    );
-    this._activityContent.classList.remove("hidden");
-
-    this._btnCategory.forEach((btn) =>
-      btn.classList.remove("btn-category-focus"),
-    );
-    categoryFocus.classList.add("btn-category-focus");
-  }
-
   weatherStatusView(temp, condition, weatherIcon) {
     const weatherIconEl = document.querySelector(".weather-icon");
     const weatherTemp = document.querySelector(".weather-status");
@@ -307,7 +278,7 @@ class DashboardViews {
 
     // total activity this week
     this._activitiesThisWeekTotal.textContent = "00";
-    console.log(this._activitiesThisWeekTotal)
+    console.log(this._activitiesThisWeekTotal);
     this._activitiesLastWeekTotal.textContent = "00";
     const countStatusContainer = document.querySelector(".card__total-calc");
     countStatusContainer.innerHTML = `<span class="count-status">No</span> <br />Activity <br />Yet`;

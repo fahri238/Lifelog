@@ -29,9 +29,9 @@
       </div>
       <ul class="menus">
         <li>
-          <a href="#dashboard" class="menu">
-            <i class="bi-grid-1x2 bi menu__icon"></i>
-            <!-- <i class="bi-grid-1x2-fill bi menu__icon menu__icon--active"></i> -->
+          <a href="#dashboard" class="menu menu__focus">
+            <!-- <i class="bi-grid-1x2 bi menu__icon"></i> -->
+            <i class="bi-grid-1x2-fill bi menu__icon menu__icon--active"></i>
             Dashboard</a
           >
         </li>
@@ -43,8 +43,8 @@
           >
         </li>
         <li>
-          <a href="#add-activity" class="menu menu__focus">
-            <i class="bi-clipboard-plus-fill bi menu__icon"></i>
+          <a href="#add-activity" class="menu">
+            <i class="bi-clipboard-plus bi menu__icon"></i>
             <!-- <i class="bi bi-clipboard-plus-fill menu__icon"></i> -->
             Add Activity</a
           >
@@ -67,18 +67,33 @@
     </aside>
 
     <!-- content -->
-    <section id="dashboard" class="section-dashboard section-container hidden">
+    <section id="dashboard" class="section-dashboard section-container">
       <div class="section__header">
         <h2 class="title">Dashboard</h2>
 
-        <form action="/search" method="GET" class="header__search-container">
-          <input
-            class="header__search-bar"
-            type="search"
-            name="q"
-            placeholder="Cari Activity..."
-            required
-          />
+        <form
+          action="/search"
+        
+          class="header__search-container search-dashboard-menu"
+        >
+          <div class="header__search-wrapper">
+            <input
+              id="dashboard-menu-search"
+              class="header__search-bar"
+              autocomplete="off"
+              type="search"
+              name="q"
+              placeholder="Search Activity..."
+              aria-label="Search activity"
+              required
+            />
+
+            <ul class="header__output-suggestion hidden">
+              <!-- <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li> -->
+            </ul>
+          </div>
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
           </button>
@@ -129,7 +144,7 @@
               <i class="bi bi-arrow-up-right card-btn--detail"></i>
             </div>
             <p class="card__description">
-              No top<span class="category-name"> Category </span> <br>yet
+              No top<span class="category-name"> Category </span> <br />yet
             </p>
             <p class="card-footer">
               Total: <span class="total-category">-</span>
@@ -254,14 +269,25 @@
       <div class="section__header">
         <h2 class="title">Inputed Activities</h2>
 
-        <form action="/search" method="GET" class="header__search-container">
-          <input
-            class="header__search-bar"
-            type="search"
-            name="q"
-            placeholder="Cari Activity..."
-            required
-          />
+        <form action="/search" class="header__search-container">
+          <div class="header__search-wrapper">
+            <input
+              id="activities-menu-search"
+              class="header__search-bar"
+              autocomplete="off"
+              type="search"
+              name="q"
+              placeholder="Search Activity..."
+              aria-label="Search activity"
+              required
+            />
+
+            <ul class="header__output-suggestion hidden">
+              <!-- <li class="suggestion-item" id="1796977409293">
+                <span class="shorter-text">Fahri</span>
+              </li> -->
+            </ul>
+          </div>
           <button type="submit" class="header__search-btn">
             <i class="bi bi-search"></i>
           </button>
@@ -364,7 +390,10 @@
       </div>
     </section>
 
-    <section id="add-activity" class="section-add-activity section-container">
+    <section
+      id="add-activity"
+      class="section-add-activity section-container hidden"
+    >
       <div class="section__header">
         <h2 class="title">Add Your New Activity</h2>
       </div>

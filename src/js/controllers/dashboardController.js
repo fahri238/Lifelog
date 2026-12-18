@@ -14,10 +14,21 @@ import {
   totalLastTwoWeek,
   weatherStatusModel,
 } from "../model/dashboardModel";
+import sidebarView from "../views/sidebarView";
 const activityData = state.activities;
 
 const defaultDashboardController = () => {
   dashboardView.renderDefaultDashboard();
+};
+
+const resetActivitiesMenu = () => {
+  activitiesView.detailDefaultValue();
+  activitiesView.setFocusCategory("all");
+  activitiesView.removeActivityList();
+  const activityData = getActivityData() ? getActivityData() : [];
+  activityData.forEach((activity) =>
+    activitiesView.renderActivityList(activity),
+  );
 };
 
 // list of activities
@@ -39,12 +50,16 @@ const sortingActivityList = () => {
 };
 
 const goToActivityController = () => {
-  dashboardView.goToClickedActivity((activityId) => {
-    const selectedActivity = activityData.find((activity) => {
-      return activity.id === Number(activityId);
-    });
-    activitiesView.detailValue(selectedActivity);
-  });
+  dashboardView.goToClickedActivity(
+    (activityId) => {
+      const selectedActivity = activityData.find((activity) => {
+        return activity.id === Number(activityId);
+      });
+      resetActivitiesMenu();
+      activitiesView.detailValue(selectedActivity);
+    },
+    () => sidebarView.moveToActivitiesMenu(),
+  );
 };
 
 // handle newest activity
@@ -59,9 +74,10 @@ const newestController = () => {
         (activity) => activity.id === Number(id),
       );
 
-      activitiesView.categories(activityData);
+      resetActivitiesMenu();
       activitiesView.detailValue(activity);
     },
+    () => sidebarView.moveToActivitiesMenu(),
   );
 };
 
@@ -70,21 +86,33 @@ const topCategoryController = () => {
   if (!getActivityData()) return;
   const { categoryName, categoryTotal } = topCategoryModel();
 
-  dashboardView.topCategoryViews(categoryName, categoryTotal, () => {
-    const filteredCategory = [...activityData].filter(
-      (activity) => activity.category === categoryName,
-    );
+  dashboardView.topCategoryViews(
+    categoryName,
+    categoryTotal,
+    () => {
+      const filteredCategory = [...activityData].filter(
+        (activity) => activity.category === categoryName,
+      );
 
-    activitiesView.removeActivityList(activityData);
-    filteredCategory.forEach((activity) =>
-      activitiesView.renderActivityList(activity),
-    );
-  });
+      activitiesView.removeActivityList(activityData);
+      filteredCategory.forEach((activity) =>
+        activitiesView.renderActivityList(activity),
+      );
+    },
+    () => {
+      sidebarView.moveToActivitiesMenu();
+      resetActivitiesMenu();
+      activitiesView.setFocusCategory(categoryName);
+    },
+  );
 };
 
 // productivity time today
 const productivityTodayController = () => {
-  dashboardView.productyTime(productivityTodayModel);
+  dashboardView.productyTime(productivityTodayModel, () => {
+    resetActivitiesMenu();
+    sidebarView.moveToActivitiesMenu();
+  });
 };
 
 // total activity this week
@@ -93,6 +121,7 @@ const getWeekController = () => {
     statusActivityWeek,
     totalActivityThisWeek,
     totalActivityLastWeek,
+    () => sidebarView.moveToActivitiesMenu(),
   );
 };
 
