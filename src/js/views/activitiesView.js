@@ -250,8 +250,6 @@ class ActivitiesViews extends FormView {
     this._inputCategory.value = activity.category;
     this._inputDate.value = activity.date;
 
-    console.log(tiemFormatConverter(activity.endTime));
-
     this._inputStartHour.value = tiemFormatConverter(activity.startTime).hour;
     this._inputStartMinute.value = tiemFormatConverter(activity.startTime).min;
 
