@@ -121,6 +121,9 @@ const timeFormatController = () => {
 const refreshHourFormat = () => {
   addActivityView.renderHourMinInput(getTimeFormatToggle());
   addActivityView.timeInput(getTimeFormatToggle());
+  DashboardView.renderTimeFormatNewest(() =>
+    getNewestActivity(getActivityData()),
+  );
 };
 
 // DATA MANAGEMENT
@@ -147,7 +150,7 @@ const refreshActivities = () => {
     updateData.currentCount,
     updateData.stateDailyGoal,
   );
-  DashboardView.renderDefaultDashboard();
+  DashboardView.renderDefaultDashboard(getTimeFormatToggle());
 };
 
 export const init = () => {

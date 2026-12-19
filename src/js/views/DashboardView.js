@@ -131,6 +131,12 @@ class DashboardViews {
     });
   }
 
+  renderTimeFormatNewest(handlerActivity) {
+    this._cardFooter.textContent = formattedCreatedAt(
+      handlerActivity().createdAt,
+    );
+  }
+
   renderCategoryNewest(category) {
     this._newestCategory.textContent = `Category: ${category}`;
   }
@@ -267,7 +273,7 @@ class DashboardViews {
   }
 
   // DEFAULT VALUE
-  renderDefaultDashboard() {
+  renderDefaultDashboard(is24TimeFormat = true) {
     // list of activities
     this._activityListContainer.replaceChildren();
 
@@ -275,7 +281,7 @@ class DashboardViews {
     this._newestTitle.textContent = "Your Activity";
     this._newestCategory.textContent = "Category: -";
     this._newestDuration.textContent = "Duration: 00h 00m";
-    this._cardFooter.textContent = "Month 00, Year, 00:00";
+    this._cardFooter.textContent = `Month 00, Year, ${is24TimeFormat ? "00:00" : "00am 00pm"}`;
 
     // total activity this week
     this._activitiesThisWeekTotal.textContent = "00";

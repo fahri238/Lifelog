@@ -15,10 +15,11 @@ import {
   weatherStatusModel,
 } from "../model/dashboardModel";
 import sidebarView from "../views/sidebarView";
+import { getTimeFormatToggle } from "../model/settingsModel";
 const activityData = state.activities;
 
 const defaultDashboardController = () => {
-  dashboardView.renderDefaultDashboard();
+  dashboardView.renderDefaultDashboard(getTimeFormatToggle());
 };
 
 const resetActivitiesMenu = () => {

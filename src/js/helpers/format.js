@@ -23,7 +23,7 @@ export const formatedHoursMinutes = (time) => {
     hour12: false,
   });
 
-  return hoursFormatted.format(hoursObject);
+  return format2DigitHourMin(hoursFormatted.format(hoursObject));
 };
 
 // 19 => 7PM, 6 => 6AM
